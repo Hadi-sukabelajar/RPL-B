@@ -324,7 +324,7 @@ const memberPhotos = [
   "bilqis.jpeg", "cerdas.jpg", "Holik.jpg", "dehan.jpeg", "desta.jpeg", "dila.jpeg",
   "eva.jpeg", "farhan.jpg", "entod.jpeg", "Jaspy.jpeg", "karina.jpg", "lala.jpeg",
   "dapa.jpg", "nadya.jpeg", "nopal.jpeg", "nazwa oktara.jpg", "nazwa olivia.jpeg",
-  "nesya.jpeg", "", "pili.jpeg", "Radit.jpg", "Abah.jpeg", "rahma.jpeg",
+  "nesya.jpeg", "", "pili.jpeg", "Radit.jpg", "abah.jpeg", "rahma.jpeg",
   "rega.jpeg", "sela.jpeg", "sesilia.jpg", "tio.jpg", "", "wili.jpeg",
   "windi.jpeg", "", "zaskia.jpeg",
 ];
@@ -520,6 +520,9 @@ const secretPhotos = [
   ["Gangster 2.jpg", "Gangster"],
   ["dava.jpeg", "Dava"],
   ["radit.jpeg", "Radit"],
+  ["aib-17-oliv.jpg", "dehan"],
+  ["aib-18-oliv.jpg", "eva"],
+  ["aib-19-oliv.jpg", "fili"],
 ].map((item) => ({ img: `${ASSET_PATHS.images}${item[0]}`, title: item[1] }));
 
 const activities = [
