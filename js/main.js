@@ -121,6 +121,152 @@
 })();
 
 /* ------------------------------------------------------------
+   STARFIELD — bintang berkedip + meteor sesekali
+   ------------------------------------------------------------ */
+(function initStarfield() {
+  const canvas = document.getElementById("starfield");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let stars = [];
+  let meteors = [];
+  let rafId = null;
+  let lastFrame = 0;
+  let nextMeteor = 0;
+  let running = false;
+  const frameGap = 1000 / 30;
+
+  function createStar() {
+    return {
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.4 + Math.random() * 1.1,
+      alpha: 0.25 + Math.random() * 0.6,
+      speed: 0.0004 + Math.random() * 0.0012,
+      phase: Math.random() * Math.PI * 2,
+    };
+  }
+
+  function createMeteor() {
+    const fromLeft = Math.random() < 0.5;
+    return {
+      x: fromLeft ? -80 : window.innerWidth + 80,
+      y: Math.random() * window.innerHeight * 0.55,
+      vx: (fromLeft ? 1 : -1) * (5 + Math.random() * 4),
+      vy: 2.2 + Math.random() * 1.8,
+      len: 90 + Math.random() * 80,
+      life: 1,
+    };
+  }
+
+  function resize() {
+    canvas.width = Math.ceil(window.innerWidth * dpr);
+    canvas.height = Math.ceil(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(160, Math.max(60, Math.floor(window.innerWidth * window.innerHeight / 11000)));
+    stars = Array.from({ length: count }, createStar);
+  }
+
+  function draw(time) {
+    if (!running) return;
+    rafId = requestAnimationFrame(draw);
+    if (time - lastFrame < frameGap) return;
+    lastFrame = time - ((time - lastFrame) % frameGap);
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    stars.forEach((star) => {
+      const twinkle = 0.65 + Math.sin(time * star.speed + star.phase) * 0.35;
+      ctx.globalAlpha = Math.min(1, star.alpha * twinkle);
+      ctx.fillStyle = "#dff7ee";
+      ctx.beginPath();
+      ctx.arc(star.x * w, star.y * h, star.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    if (time >= nextMeteor) {
+      meteors.push(createMeteor());
+      nextMeteor = time + 2800 + Math.random() * 5200;
+    }
+
+    for (let i = meteors.length - 1; i >= 0; i -= 1) {
+      const meteor = meteors[i];
+      meteor.x += meteor.vx;
+      meteor.y += meteor.vy;
+      meteor.life -= 0.012;
+      const tailX = meteor.x - meteor.vx * (meteor.len / 6);
+      const tailY = meteor.y - meteor.vy * (meteor.len / 6);
+      const gradient = ctx.createLinearGradient(meteor.x, meteor.y, tailX, tailY);
+      gradient.addColorStop(0, `rgba(210, 255, 240, ${Math.max(0, meteor.life)})`);
+      gradient.addColorStop(1, "rgba(210, 255, 240, 0)");
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = gradient;
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(meteor.x, meteor.y);
+      ctx.lineTo(tailX, tailY);
+      ctx.stroke();
+      if (meteor.life <= 0 || meteor.y > h + 100 || meteor.x < -200 || meteor.x > w + 200) {
+        meteors.splice(i, 1);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawStatic() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "rgba(223, 247, 238, 0.55)";
+    stars.forEach((star) => {
+      ctx.beginPath();
+      ctx.arc(star.x * w, star.y * h, star.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  function start() {
+    if (running || document.hidden) return;
+    if (reduceMotion) {
+      drawStatic();
+      return;
+    }
+    running = true;
+    lastFrame = performance.now();
+    nextMeteor = lastFrame + 1500;
+    rafId = requestAnimationFrame(draw);
+  }
+
+  function stop() {
+    running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+
+  resize();
+  start();
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      resize();
+      if (reduceMotion) drawStatic();
+    }, 160);
+  }, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
+  });
+})();
+
+/* ------------------------------------------------------------
    UTILITAS
    ------------------------------------------------------------ */
 const $ = (id) => document.getElementById(id);
@@ -194,51 +340,51 @@ const waliKelas = {
 };
 
 const members = [
-  ["Adi hidayat", "2526411", "Anggota", "toring", "Kode adalah seni", "#65d7c8", "AH"],
-  ["Ahmad rifki", "2526412", "Anggota", "futsal", "Kerja keras tak pernah khianat", "#8ea7ff", "AR"],
-  ["ajeng putri arumi", "2526413", "Anggota", "Menulis", "Catat setiap momen", "#ffc56f", "AP"],
-  ["amanda sifa widodo", "2526414", "Anggota", "Memasak", "Hemat pangkal kaya", "#ff7f73", "AS"],
-  ["aris meylina putri", "2526415", "Anggota", "nonton drakor/dracin", "Kreativitas tanpa batas", "#65d7c8", "AM"],
-  ["azzkia farhatunnisa", "2526416", "Anggota", "Fotografi", "Setiap frame ada cerita", "#ffc56f", "AF"],
-  ["bilqis hanifatul halimah", "2526417", "Anggota", "Music", "Hidup itu seperti musik", "#8ea7ff", "BH"],
-  ["cerdas abdul jabar", "2526418", "Ketua Kelas", "Web Dev", "HTML adalah seni", "#ffc56f", "CA"],
-  ["dandy fahri", "2526419", "Anggota", "Robotika", "Inovasi tiada henti", "#65d7c8", "DF"],
-  ["dehan fadilah", "2526420", "Anggota", "UI/UX", "Desain yang berbicara", "#ff7f73", "DF"],
-  ["desta ginanjar", "2526421", "Anggota", "futsal", "Server tak pernah tidur", "#8ea7ff", "DG"],
-  ["dila fitriani", "2526422", "Anggota", "Data Science", "Data adalah emas", "#65d7c8", "DF"],
-  ["eva rahayu", "2526423", "Anggota", "Mobile Dev", "Satu app untuk semua", "#8ea7ff", "ER"],
-  ["Farhan arya zaelani", "2526424", "Anggota", "Animasi", "No JB No LIFE", "#ffc56f", "FA"],
-  ["febriyana maulidan solihin", "2526425", "Anggota", "Berenang", "Aman itu nomor satu", "#65d7c8", "FM"],
-  ["jaspy gema ramadhan", "2526426", "Anggota", "Volly, Listen Music", "Jangan takut gagal takutlah untuk tidak mencoba", "#8ea7ff", "JG"],
-  ["karina mulyasari", "2526427", "Anggota", "Game Dev", "Dunia virtual tanpa batas", "#ffc56f", "KM"],
-  ["latifah ulumiyah", "2526428", "Anggota", "AI/ML", "Masa depan adalah AI", "#ff7f73", "LU"],
-  ["muhammad daffa al muhtar", "2526429", "Anggota", "gaming", "Tetaplah hidup untuk hidup", "#8ea7ff", "MD"],
-  ["nadya salsabila", "2526430", "Sekretaris", "Networking", "Koneksi adalah kunci", "#65d7c8", "NS"],
-  ["naufal aydin nashif", "2526431", "Anggota", "Tukang inul computer", "Logo adalah identitas", "#8ea7ff", "NA"],
-  ["nazwa ocktara aryanti", "2526432", "Anggota", "DevOps", "Deploy setiap hari", "#ffc56f", "NO"],
+  ["Adi hidayat", "2526411", "Anggota", "Software Engineer", "Kode adalah seni", "#65d7c8", "AH"],
+  ["Ahmad rifki", "2526412", "Anggota", "Data Analyst", "Kerja keras tak pernah khianat", "#8ea7ff", "AR"],
+  ["ajeng putri arumi", "2526413", "Anggota", "Penulis", "Catat setiap momen", "#ffc56f", "AP"],
+  ["amanda sifa widodo", "2526414", "Anggota", "Chef", "Hemat pangkal kaya", "#ff7f73", "AS"],
+  ["aris meylina putri", "2526415", "Anggota", "UI/UX Designer", "Kreativitas tanpa batas", "#65d7c8", "AM"],
+  ["azzkia farhatunnisa", "2526416", "Anggota", "Fotografer", "Setiap frame ada cerita", "#ffc56f", "AF"],
+  ["bilqis hanifatul halimah", "2526417", "Anggota", "Musisi", "Hidup itu seperti musik", "#8ea7ff", "BH"],
+  ["cerdas abdul jabar", "2526418", "Ketua Kelas", "Full Stack Developer", "HTML adalah seni", "#ffc56f", "CA"],
+  ["dandy fahri", "2526419", "Anggota", "Robotics Engineer", "Inovasi tiada henti", "#65d7c8", "DF"],
+  ["dehan fadilah", "2526420", "Anggota", "Product Designer", "Desain yang berbicara", "#ff7f73", "DF"],
+  ["desta ginanjar", "2526421", "Anggota", "Backend Developer", "Server tak pernah tidur", "#8ea7ff", "DG"],
+  ["dila fitriani", "2526422", "Anggota", "Data Scientist", "Data adalah emas", "#65d7c8", "DF"],
+  ["eva rahayu", "2526423", "Anggota", "Mobile Developer", "Satu app untuk semua", "#8ea7ff", "ER"],
+  ["Farhan arya zaelani", "2526424", "Anggota", "Animator", "No JB No LIFE", "#ffc56f", "FA"],
+  ["febriyana maulidan solihin", "2526425", "Anggota", "Atlet", "Aman itu nomor satu", "#65d7c8", "FM"],
+  ["jaspy gema ramadhan", "2526426", "Anggota", "Sound Engineer", "Jangan takut gagal takutlah untuk tidak mencoba", "#8ea7ff", "JG"],
+  ["karina mulyasari", "2526427", "Anggota", "Game Developer", "Dunia virtual tanpa batas", "#ffc56f", "KM"],
+  ["latifah ulumiyah", "2526428", "Anggota", "AI Engineer", "Masa depan adalah AI", "#ff7f73", "LU"],
+  ["muhammad daffa al muhtar", "2526429", "Anggota", "Streamer", "Tetaplah hidup untuk hidup", "#8ea7ff", "MD"],
+  ["nadya salsabila", "2526430", "Sekretaris", "Network Engineer", "Koneksi adalah kunci", "#65d7c8", "NS"],
+  ["naufal aydin nashif", "2526431", "Anggota", "Graphic Designer", "Logo adalah identitas", "#8ea7ff", "NA"],
+  ["nazwa ocktara aryanti", "2526432", "Anggota", "DevOps Engineer", "Deploy setiap hari", "#ffc56f", "NO"],
   ["nazwa olivia", "2526433", "Anggota", "Content Creator", "Konten adalah raja", "#65d7c8", "NO"],
-  ["neisya khotimatul zahra", "2526434", "Anggota", "3D Modeling", "Dimensi ketiga adalah duniaku", "#8ea7ff", "NK"],
-  ["Nurhadi Abdul Mughni", "2526435", "Anggota", "Abang programer web", "I did it for me. I liked it. I was good at it.", "#ffc56f", "NAM"],
-  ["pielly ghaffar arrauf rajab", "2526436", "Anggota", "iot", "Dimensi ketiga adalah duniaku", "#ff7f73", "PG"],
-  ["raditya al-ghifari", "2526437", "Anggota", "Design Digital art", "Solve every problem", "#8ea7ff", "RA"],
-  ["Rahman Adli Permana", "2526438", "Anggota", "ceo pt kangkun sejahtera", "No risk No perari", "#65d7c8", "RA"],
-  ["Rahmayanti", "2526439", "Anggota", "Cloud Computing", "Langit bukan batas", "#8ea7ff", "RI"],
-  ["reyga dwie oktaviyana", "2526440", "Bendahara", "Blockchain", "Desentralisasi masa depan", "#ff7f73", "RD"],
-  ["sella", "2526441", "Anggota", "E-commerce Dev", "Jualan online makin mudah", "#65d7c8", "SA"],
-  ["sesilia saroi marei", "2526442", "Anggota", "Bug Hunter", "Find every bug, fix it all", "#8ea7ff", "SS"],
-  ["tio permana", "2526443", "Anggota", "Podcast Tech", "Bicara tentang teknologi", "#ffc56f", "TP"],
-  ["widia ramadhani", "2526444", "Anggota", "Linux Admin", "Open source adalah bebas", "#ff7f73", "WR"],
-  ["wiliandri", "2526445", "Anggota", "Testing QA", "Zero bug sebelum release", "#8ea7ff", "WI"],
-  ["windiani", "2526446", "Anggota", "API Dev", "API menghubungkan dunia", "#65d7c8", "WI"],
-  ["oya grance mambrisauw", "2526447", "Anggota", "AR/VR Dev", "Realita bergabung virtual", "#8ea7ff", "OG"],
+  ["neisya khotimatul zahra", "2526434", "Anggota", "3D Artist", "Dimensi ketiga adalah duniaku", "#8ea7ff", "NK"],
+  ["Nurhadi Abdul Mughni", "2526435", "Anggota", "Web Developer", "I did it for me. I liked it. I was good at it.", "#ffc56f", "NAM"],
+  ["pielly ghaffar arrauf rajab", "2526436", "Anggota", "IoT Engineer", "Dimensi ketiga adalah duniaku", "#ff7f73", "PG"],
+  ["raditya al-ghifari", "2526437", "Anggota", "Digital Artist", "Solve every problem", "#8ea7ff", "RA"],
+  ["Rahman Adli Permana", "2526438", "Anggota", "Entrepreneur", "No risk No perari", "#65d7c8", "RA"],
+  ["Rahmayanti", "2526439", "Anggota", "Cloud Engineer", "Langit bukan batas", "#8ea7ff", "RI"],
+  ["reyga dwie oktaviyana", "2526440", "Bendahara", "Blockchain Developer", "Desentralisasi masa depan", "#ff7f73", "RD"],
+  ["sella", "2526441", "Anggota", "E-commerce Specialist", "Jualan online makin mudah", "#65d7c8", "SA"],
+  ["sesilia saroi marei", "2526442", "Anggota", "QA Engineer", "Find every bug, fix it all", "#8ea7ff", "SS"],
+  ["tio permana", "2526443", "Anggota", "Podcaster", "Bicara tentang teknologi", "#ffc56f", "TP"],
+  ["widia ramadhani", "2526444", "Anggota", "System Administrator", "Open source adalah bebas", "#ff7f73", "WR"],
+  ["wiliandri", "2526445", "Anggota", "Software Tester", "Zero bug sebelum release", "#8ea7ff", "WI"],
+  ["windiani", "2526446", "Anggota", "API Developer", "API menghubungkan dunia", "#65d7c8", "WI"],
+  ["oya grance mambrisauw", "2526447", "Anggota", "AR/VR Developer", "Realita bergabung virtual", "#8ea7ff", "OG"],
   ["zaskia aira uswatun hasanah", "2526448", "Anggota", "Startup Founder", "Mimpi besar, action lebih besar", "#ffc56f", "ZA"],
 ].map((item, index) => ({
   no: index + 1,
   name: item[0],
   nit: item[1],
   role: item[2],
-  hobby: item[3],
-  motto: item[4],
+  aspiration: item[3],
+  words: item[4],
   color: item[5],
   initial: item[6],
   photo: memberPhotos[index] ? `${ASSET_PATHS.images}${memberPhotos[index]}` : "",
@@ -354,6 +500,28 @@ const galleryItems = [
   ["hari-guru-10.jpeg", "Poto Hari guru tahun 2026"],
 ].map((item) => ({ img: `${ASSET_PATHS.images}${item[0]}`, title: item[1] }));
 
+const secretPhotos = [
+  ["aib-1-wili.jpg", "Wili"],
+  ["aib-2-ahmad.jpg", "Ahmad"],
+  ["aib-3-oby.jpg", "Oby"],
+  ["aib-4-desta.jpg", "Desta"],
+  ["aib-5-jaspy.jpg", "Jaspy"],
+  ["aib-6-noval.jpg", "Noval"],
+  ["aib-7-dava.jpg", "Dava"],
+  ["aib-8-noval.jpeg", "Noval"],
+  ["aib-9-oby.jpeg", "Oby"],
+  ["aib-10-noval.jpeg", "Noval"],
+  ["aib-11-wili.jpeg", "Wili"],
+  ["aib-12-fili.jpg", "Fili"],
+  ["aib-13-farhan.jpg", "Farhan"],
+  ["aib-14-dewi.jpeg", "Dewi"],
+  ["aib-15-nadya.jpeg", "Nadya"],
+  ["aib-16-oliv.jpg", "Oliv"],
+  ["Gangster 2.jpg", "Gangster"],
+  ["dava.jpeg", "Dava"],
+  ["radit.jpeg", "Radit"],
+].map((item) => ({ img: `${ASSET_PATHS.images}${item[0]}`, title: item[1] }));
+
 const activities = [
   ["15 Juli 2025", "MPLS Masa Pengenalan Lingkungan Sekolah", "Hari pertama penuh semangat untuk mengenal lingkungan sekolah, guru, dan teman baru.", "01", "#65d7c8"],
   ["21 Juli 2025", "Latihan Dasar Ketarunaan (Latdastar)", "Kegiatan pembentukan karakter, mental, dan jiwa kepemimpinan seluruh anggota kelas.", "02", "#ffc56f"],
@@ -365,43 +533,15 @@ const activities = [
 
 const playlist = [
   { file: "kita-kesana.mp3", title: "Kita Kesana", artist: "Hindia" },
-  { file: "kaulahkamuku.mp3", title: "Kaulah Kamuku", artist: "" },
   { file: "laskar-pelangi.mp3", title: "Laskar Pelangi", artist: "Nidji" },
-  { file: "melompat-lebih-tinggi.mp3", title: "Melompat Lebih Tinggi", artist: "Sheila On 7" },
-  { file: "rumah-kita.mp3", title: "Rumah Kita", artist: "God Bless" },
-  { file: "sahabat-kecil.mp3", title: "Sahabat Kecil", artist: "Ipang" },
-  { file: "sebuah-kisah-klasik.mp3", title: "Sebuah Kisah Klasik", artist: "Sheila On 7" },
-  { file: "see-you-again.mp3", title: "See You Again", artist: "Wiz Khalifa" },
-  { file: "toy-story.mp3", title: "You've Got a Friend in Me", artist: "Randy Newman" },
-  { file: "zona-nyaman.mp3", title: "Zona Nyaman", artist: "Pamungkas" },
-  { file: "good-riddance.mp3", title: "Good Riddance (Time of Your Life)", artist: "Green Day" },
-  { file: "viva-lavida.mp3", title: "Viva La Vida", artist: "Coldplay" },
-  { file: "television-sofarsogood.mp3", title: "Television Sofar so good", artist: "Rex Orange County" },
-  { file: "kenbali-pulang.mp3", title: "Kembali Pulang", artist: "Kangen Band" },
-  { file: "best-friend.mp3", title: "Best Friend", artist: "Rex Orange County" },
   { file: "kita.mp3", title: "Kita", artist: "Sheila On 7" },
-  { file: "hari-bersamanya.mp3", title: "Hari Bersamanya", artist: "Sheila On 7" },
-  { file: "ingatlah-hari-ini.mp3", title: "Ingatlah Hari Ini", artist: "Sheila On 7" },
-  { file: "kemesraan.mp3", title: "Kemesraan", artist: "Iwan Fals" },
-  { file: "kenangan-terindah.mp3", title: "Kenangan Terindah", artist: "Samsons" },
-  { file: "kita-slamanya.mp3", title: "Kita Selamanya", artist: "Sheila On 7" },
+  { file: "toy-story.mp3", title: "You've Got a Friend in Me", artist: "Randy Newman" },
   { file: "sampai-jumpa.mp3", title: "Sampai Jumpa", artist: "Endank Soekamti" },
-  { file: "teman-sejati.mp3", title: "Teman Sejati", artist: "Sheila On 7" },
-  { file: "count-on-me.mp3", title: "Count on Me", artist: "Bruno Mars" },
   { file: "jendela-kelas.mp3", title: "Jendela Kelas 1", artist: "Iwan Fals" },
-  { file: "home.mp3", title: "Take Me Home", artist: "John Denver" },
+  { file: "hari-bersamanya.mp3", title: "Hari Bersamanya", artist: "Sheila On 7" },
+  { file: "count-on-me.mp3", title: "Count on Me", artist: "Bruno Mars" },
   { file: "sahabat-sejati.mp3", title: "Sahabat Sejati", artist: "Sheila On 7" },
-  { file: "33x.mp3", title: "33x", artist: "Perunggu" },
-  { file: "sesi-potret.mp3", title: "Sesi potret", artist: "enau" },
-  { file: "titik-titik.mp3", title: "Ada Titik Titik di Ujung Doa", artist: "Sal Priadi" },
-  { file: "masa-kini.mp3", title: "Masa kini", artist: "Nuca" },
-  { file: "tarot.mp3", title: "Tarot", artist: "Feast" },
 ].map((track) => ({ ...track, file: `${ASSET_PATHS.audio}${track.file}` }));
-
-const EMAILJS_PUBLIC_KEY = "TFJRSpdswZBMvQ9Iv";
-const EMAILJS_SERVICE_ID = "service_ijr5hrj";
-const EMAILJS_TEMPLATE_ID = "template_5w6luyj";
-const SCHOOL_EMAIL = "info@smkn-2sbg.sch.id";
 
 /* ------------------------------------------------------------
    STATE
@@ -419,6 +559,12 @@ let modalOpen = false;
 let mobileNavOpen = false;
 let lastFocusBeforeModal = null;
 let lastFocusBeforeLightbox = null;
+let lightboxSource = "gallery";
+let activeSecret = 0;
+let secretUnlocked = false;
+let secretRendered = false;
+let secretClickCount = 0;
+let secretClickTimer = null;
 
 /* ------------------------------------------------------------
    ANGGOTA — COVERFLOW
@@ -508,13 +654,7 @@ function memberCardHTML(member, index) {
       ${avatarHTML(member)}
       <span class="member-name">${esc(member.name)}</span>
       <span class="member-nis">NIT: ${esc(member.nit)}</span>
-      <span class="member-hobby">${esc(member.hobby)}</span>
-      <span class="member-cue">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        Lihat profil
-      </span>
+      <span class="member-aspiration">${esc(member.aspiration)}</span>
     </button>
   </div>`;
 }
@@ -659,7 +799,6 @@ function galleryCardHTML(item, index) {
       <img data-src="${esc(item.img)}" alt="${esc(item.title)}" width="640" height="480" loading="lazy" decoding="async" draggable="false">
       <span class="gallery-loading" aria-hidden="true">Memuat…</span>
       <span class="gallery-fallback" aria-hidden="true">Foto belum tersedia</span>
-      <span class="gallery-overlay"><span class="gallery-label">// ${esc(item.title)}</span></span>
       <span class="gallery-zoom" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="7" />
@@ -728,6 +867,62 @@ function prevGallery() {
   setGallerySlide(activeGallery - 1);
 }
 
+/* ------------------------------------------------------------
+    SECTION RAHASIA — dibuka setelah 5 klik pada teks footer
+    ------------------------------------------------------------ */
+function secretCardHTML(item, index) {
+  return `<button class="gallery-card secret-card" type="button" data-index="${index}" aria-label="Perbesar foto: ${esc(item.title)}">
+    <img data-src="${esc(item.img)}" alt="${esc(item.title)}" width="640" height="480" loading="lazy" decoding="async" draggable="false">
+    <span class="gallery-loading" aria-hidden="true">Memuat…</span>
+    <span class="gallery-fallback" aria-hidden="true">Foto tidak tersedia</span>
+  </button>`;
+}
+
+function renderSecret() {
+  const grid = $("secretGrid");
+  if (!grid || secretRendered) return;
+  grid.innerHTML = secretPhotos.map(secretCardHTML).join("");
+  secretRendered = true;
+  requestAnimationFrame(() => {
+    grid.querySelectorAll("img[data-src]").forEach(lazyLoadImage);
+  });
+}
+
+function unlockSecret() {
+  const section = $("rahasia");
+  if (!section || secretUnlocked) return;
+  secretUnlocked = true;
+  clearTimeout(secretClickTimer);
+  secretClickCount = 0;
+  section.hidden = false;
+  setInert(section, false);
+  section.setAttribute("aria-hidden", "false");
+  section.classList.add("unlocked");
+  renderSecret();
+  showToast("Rahasia terbuka ✨");
+  requestAnimationFrame(() => {
+    section.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    const title = $("secretTitle");
+    if (title) title.focus({ preventScroll: true });
+  });
+}
+
+function initSecret() {
+  const trigger = $("secretTrigger");
+  if (!trigger) return;
+  trigger.addEventListener("click", () => {
+    if (secretUnlocked) {
+      const section = $("rahasia");
+      if (section) section.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      return;
+    }
+    secretClickCount += 1;
+    clearTimeout(secretClickTimer);
+    secretClickTimer = setTimeout(() => { secretClickCount = 0; }, 3000);
+    if (secretClickCount >= 5) unlockSecret();
+  });
+}
+
 function buildLightbox() {
   lightboxEl = document.createElement("div");
   lightboxEl.className = "lightbox";
@@ -741,10 +936,6 @@ function buildLightbox() {
     <figure class="lightbox-figure">
       <img class="lightbox-img" alt="" draggable="false">
       <p class="lightbox-fallback" hidden>Foto tidak dapat dimuat.</p>
-      <figcaption class="lightbox-caption">
-        <span class="lightbox-title"></span>
-        <span class="lightbox-count"></span>
-      </figcaption>
     </figure>
     <button class="lightbox-nav next" type="button" aria-label="Foto berikutnya">›</button>
   `;
@@ -772,9 +963,27 @@ function buildLightbox() {
 }
 let lightboxTouch = null;
 
+function lightboxItems() {
+  return lightboxSource === "secret" ? secretPhotos : galleryItems;
+}
+
+function lightboxIndex() {
+  return lightboxSource === "secret" ? activeSecret : activeGallery;
+}
+
+function setLightboxIndex(index) {
+  const items = lightboxItems();
+  if (!items.length) return;
+  const normalized = ((index % items.length) + items.length) % items.length;
+  if (lightboxSource === "secret") activeSecret = normalized;
+  else activeGallery = normalized;
+}
+
 function updateLightbox() {
-  if (!lightboxEl || !galleryItems.length) return;
-  const item = galleryItems[activeGallery];
+  if (!lightboxEl) return;
+  const items = lightboxItems();
+  if (!items.length) return;
+  const item = items[lightboxIndex()];
   const image = lightboxEl.querySelector(".lightbox-img");
   const fallback = lightboxEl.querySelector(".lightbox-fallback");
   if (!item || !image) return;
@@ -789,22 +998,23 @@ function updateLightbox() {
   };
   image.src = item.img;
   image.alt = item.title;
-  lightboxEl.querySelector(".lightbox-title").textContent = item.title;
-  lightboxEl.querySelector(".lightbox-count").textContent = `${activeGallery + 1} / ${galleryItems.length}`;
 
-  const single = galleryItems.length < 2;
+  const single = items.length < 2;
   lightboxEl.querySelectorAll(".lightbox-nav").forEach((button) => {
     button.hidden = single;
   });
 }
 
-function openLightbox(index) {
-  if (!galleryItems.length) return;
+function openLightbox(index, source) {
+  lightboxSource = source === "secret" ? "secret" : "gallery";
+  const items = lightboxItems();
+  if (!items.length) return;
   if (!lightboxEl) buildLightbox();
-  activeGallery = ((index % galleryItems.length) + galleryItems.length) % galleryItems.length;
+  setLightboxIndex(index);
   lastFocusBeforeLightbox = document.activeElement;
+  lightboxEl.setAttribute("aria-label", lightboxSource === "secret" ? "Foto rahasia RPL B" : "Galeri foto RPL B");
   updateLightbox();
-  applyGalleryCoverflow();
+  if (lightboxSource === "gallery") applyGalleryCoverflow();
   lightboxOpen = true;
   lightboxEl.inert = false;
   lightboxEl.setAttribute("aria-hidden", "false");
@@ -832,9 +1042,10 @@ function isLightboxOpen() {
 }
 
 function lightboxStep(direction) {
-  if (!galleryItems.length) return;
-  setGallerySlide(activeGallery + (direction > 0 ? 1 : -1));
+  if (!lightboxItems().length) return;
+  setLightboxIndex(lightboxIndex() + (direction > 0 ? 1 : -1));
   updateLightbox();
+  if (lightboxSource === "gallery") applyGalleryCoverflow();
 }
 
 /* ------------------------------------------------------------
@@ -866,9 +1077,9 @@ function openModal(index) {
   $("modalInfo").innerHTML = `
     <div class="modal-info-item"><div class="modal-info-label">NIT</div><div>${esc(member.nit)}</div></div>
     <div class="modal-info-item"><div class="modal-info-label">No. Absen</div><div>#${String(member.no).padStart(2, "0")}</div></div>
-    <div class="modal-info-item"><div class="modal-info-label">Hobi</div><div>${esc(member.hobby)}</div></div>
+    <div class="modal-info-item"><div class="modal-info-label">Cita-cita</div><div>${esc(member.aspiration)}</div></div>
     <div class="modal-info-item"><div class="modal-info-label">Kelas</div><div>RPL B</div></div>
-    <div class="modal-info-item" style="grid-column:1/-1"><div class="modal-info-label">Motto</div><div style="color:var(--accent);font-style:italic">“${esc(member.motto)}”</div></div>
+    <div class="modal-info-item" style="grid-column:1/-1"><div class="modal-info-label">Kata-kata</div><div style="color:var(--accent);font-style:italic">“${esc(member.words)}”</div></div>
   `;
 
   lastFocusBeforeModal = document.activeElement;
@@ -928,10 +1139,11 @@ function renderWaliKelas() {
 function renderTimeline() {
   const timeline = $("timeline");
   if (!timeline) return;
-  timeline.innerHTML = activities.map((activity) => `
-    <div class="timeline-item">
-      <div class="timeline-dot" style="border-color:${activity.color};color:${activity.color}">${esc(activity.icon)}</div>
+  timeline.innerHTML = activities.map((activity, index) => `
+    <div class="timeline-item ${index % 2 === 0 ? "left" : "right"}" style="--accent:${activity.color};--delay:${index * 75}ms">
+      <div class="timeline-dot" aria-hidden="true">${esc(activity.icon)}</div>
       <div class="timeline-content">
+        <span class="timeline-index" aria-hidden="true">${esc(activity.icon)}</span>
         <div class="timeline-date">${esc(activity.date)}</div>
         <div class="timeline-title">${esc(activity.title)}</div>
         <div class="timeline-desc">${esc(activity.desc)}</div>
@@ -1017,7 +1229,7 @@ let mpPrevVolume = initialVolume > 0 ? initialVolume : 0.7;
 let mpCurrentTrack = 0;
 let mpIsPlaying = false;
 let mpIsLooping = false;
-let mpIsShuffling = false;
+let mpIsShuffling = true;
 let mpFailStreak = 0;
 let mpAutoplayArmed = false;
 
@@ -1029,6 +1241,19 @@ const ICON_VOL_MUTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 
 function mpTrack() {
   return playlist[mpCurrentTrack] || { title: "Playlist RPL B", artist: "RPL B", file: "" };
+}
+
+/* Lagu pembuka tiap kunjungan diacak, dan tidak mengulang lagu terakhir
+   yang diputar pada kunjungan sebelumnya. */
+function mpPickStartIndex() {
+  if (playlist.length < 2) return 0;
+  const stored = parseInt(storage.get("rplb-last-track", "-1"), 10);
+  const last = Number.isInteger(stored) ? stored : -1;
+  let index = Math.floor(Math.random() * playlist.length);
+  if (index === last) {
+    index = (index + 1 + Math.floor(Math.random() * (playlist.length - 1))) % playlist.length;
+  }
+  return index;
 }
 
 function mpSetStatus(message, kind) {
@@ -1119,6 +1344,11 @@ function updatePlayerUI() {
   mpSetPlayIcon($("mpPlayBtn"), mpIsPlaying, mpIsPlaying ? "Jeda musik" : "Putar musik");
   mpSetPlayIcon($("mpMiniPlayBtn"), mpIsPlaying, mpIsPlaying ? "Jeda musik" : "Putar musik");
   mpSetPlayIcon($("musicBtn"), mpIsPlaying, mpIsPlaying ? "Jeda musik RPL B" : "Putar musik RPL B");
+  const shuffleBtn = $("mpShuffleBtn");
+  if (shuffleBtn) {
+    shuffleBtn.classList.toggle("active", mpIsShuffling);
+    shuffleBtn.setAttribute("aria-pressed", mpIsShuffling ? "true" : "false");
+  }
 
   const player = $("music-player");
   if (player) player.classList.toggle("is-playing", mpIsPlaying);
@@ -1171,6 +1401,7 @@ function mpLoadTrack(index, autoplay) {
     return;
   }
   mpCurrentTrack = ((index % playlist.length) + playlist.length) % playlist.length;
+  storage.set("rplb-last-track", String(mpCurrentTrack));
   const track = mpTrack();
   if (!track.file) {
     updatePlayerUI();
@@ -1226,7 +1457,7 @@ function mpPrev() {
     mpAudio.currentTime = 0;
     return;
   }
-  mpLoadTrack(mpCurrentTrack - 1, !mpAudio.paused);
+  mpLoadTrack(mpIsShuffling ? mpNextIndex() : mpCurrentTrack - 1, !mpAudio.paused);
 }
 
 function mpToggleShuffle() {
@@ -1342,7 +1573,7 @@ function initPlayer() {
     $("mpSeek").addEventListener("input", (event) => mpSeekTo(event.target.value));
   }
   mpSetVolume(initialVolume);
-  mpLoadTrack(0, false);
+  mpLoadTrack(mpPickStartIndex(), false);
 
   mpAudio.addEventListener("timeupdate", mpUpdateProgress);
   mpAudio.addEventListener("loadedmetadata", mpUpdateProgress);
@@ -1515,8 +1746,8 @@ function validateField(input) {
   const value = input.value.trim();
   let message = "";
   if (input.id === "contactName") {
-    if (!value) message = "Nama wajib diisi.";
-    else if (value.length < 2) message = "Nama minimal 2 karakter.";
+    if (!value) message = "Nama lengkap wajib diisi.";
+    else if (value.length < 3) message = "Nama minimal 3 karakter.";
   } else if (input.id === "contactEmail") {
     if (!value) message = "Email wajib diisi.";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) message = "Format email belum benar.";
@@ -1549,12 +1780,6 @@ function updateMessageCount() {
   if (message && count) count.textContent = `${message.value.length} / ${message.maxLength || 2000}`;
 }
 
-function buildMailto(name, email, message) {
-  const subject = encodeURIComponent(`Pesan website RPL B dari ${name || "pengunjung"}`);
-  const body = encodeURIComponent(`${message}\n\n— ${name}\n${email}`);
-  return `mailto:${SCHOOL_EMAIL}?subject=${subject}&body=${body}`;
-}
-
 function setFormStatus(message, type, link) {
   const status = $("formStatus");
   if (!status) return;
@@ -1568,11 +1793,193 @@ function setFormStatus(message, type, link) {
   }
 }
 
+/* ------------------------------------------------------------
+    KOMENTAR PENGUNJUNG — Supabase REST
+    ------------------------------------------------------------ */
+function commentsConfig() {
+  return window.RPLB_COMMENTS || null;
+}
+
+function commentsHeaders(config) {
+  return {
+    apikey: config.anonKey,
+    Authorization: `Bearer ${config.anonKey}`,
+  };
+}
+
+function maskEmail(email) {
+  const at = email.indexOf("@");
+  return at > 0 ? `${email.slice(0, 1)}***${email.slice(at)}` : `${email.slice(0, 1)}***`;
+}
+
+function formatCommentDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(date);
+}
+
+function setCommentStatus(message, type) {
+  const status = $("commentStatus");
+  if (!status) return;
+  status.textContent = message || "";
+  status.className = `comment-status${type ? ` ${type}` : ""}`;
+}
+
+function renderComments(items) {
+  const list = $("commentList");
+  if (!list) return;
+  list.replaceChildren();
+
+  const empty = $("commentEmpty");
+  if (empty) empty.hidden = items.length > 0;
+
+  const count = $("commentCount");
+  if (count) count.textContent = `${items.length} komentar`;
+
+  items.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "comment-card";
+
+    const avatar = document.createElement("span");
+    avatar.className = "comment-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.textContent = (item.name || "?").trim().charAt(0).toUpperCase();
+
+    const body = document.createElement("div");
+    body.className = "comment-body";
+
+    const meta = document.createElement("div");
+    meta.className = "comment-meta";
+
+    const name = document.createElement("strong");
+    name.textContent = item.name || "Pengunjung";
+
+    const email = document.createElement("span");
+    email.className = "comment-email";
+    email.textContent = item.email_masked || maskEmail(item.email || "");
+
+    const time = document.createElement("time");
+    if (item.created_at) time.dateTime = item.created_at;
+    time.textContent = formatCommentDate(item.created_at);
+
+    meta.append(name, email, time);
+
+    const message = document.createElement("p");
+    message.className = "comment-message";
+    message.textContent = item.message || "";
+
+    body.append(meta, message);
+    card.append(avatar, body);
+    list.append(card);
+  });
+}
+
+async function loadComments() {
+  const config = commentsConfig();
+  const retry = $("commentRetry");
+  if (retry) retry.hidden = true;
+
+  if (!config || !config.url || !config.anonKey) {
+    renderComments([]);
+    setCommentStatus("Komentar belum dikonfigurasi.", "error");
+    return;
+  }
+
+  const status = $("commentStatus");
+  if (status) status.setAttribute("aria-busy", "true");
+  setCommentStatus("Memuat komentar…", "");
+
+  try {
+    const params = new URLSearchParams({
+      select: "id,created_at,name,email_masked,message",
+      order: "created_at.desc",
+      limit: "50",
+    });
+    const response = await fetch(
+      `${config.url}/rest/v1/${config.view || "public_comments"}?${params}`,
+      { headers: commentsHeaders(config) }
+    );
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    const items = Array.isArray(data) ? data : [];
+    renderComments(items);
+    setCommentStatus(items.length ? "" : "Belum ada komentar. Jadilah yang pertama!", "");
+  } catch (error) {
+    console.error("Supabase comments error:", error);
+    renderComments([]);
+    setCommentStatus("Komentar belum bisa dimuat. Coba lagi sebentar.", "error");
+    if (retry) retry.hidden = false;
+  } finally {
+    if (status) status.removeAttribute("aria-busy");
+  }
+}
+
+async function submitComment(event) {
+  event.preventDefault();
+  setFormStatus("");
+  if (!validateContactForm(true)) {
+    setFormStatus("Periksa kembali kolom yang ditandai, lalu kirim lagi.", "error");
+    return;
+  }
+
+  const config = commentsConfig();
+  if (!config || !config.url || !config.anonKey) {
+    setFormStatus("Komentar belum dikonfigurasi. Hubungi admin web.", "error");
+    return;
+  }
+
+  const form = $("contactForm");
+  const submit = $("contactSubmit");
+  const originalLabel = submit ? submit.innerHTML : "";
+
+  if (submit) {
+    submit.disabled = true;
+    submit.innerHTML = '<span class="btn-label">Mengirim…</span>';
+  }
+  if (form) form.setAttribute("aria-busy", "true");
+  setFormStatus("Sedang mengirim komentar…", "");
+
+  try {
+    const response = await fetch(`${config.url}/rest/v1/${config.table || "comments"}`, {
+      method: "POST",
+      headers: {
+        ...commentsHeaders(config),
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        name: $("contactName").value.trim(),
+        email: $("contactEmail").value.trim(),
+        message: $("contactMessage").value.trim(),
+      }),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    if (form) form.reset();
+    contactFields.forEach((id) => setFieldError($(id), ""));
+    updateMessageCount();
+    setFormStatus("Komentar berhasil dikirim. Terima kasih!", "success");
+    showToast("Komentar terkirim ✓");
+    await loadComments();
+  } catch (error) {
+    console.error("Supabase comment submit error:", error);
+    setFormStatus("Komentar belum terkirim. Coba lagi sebentar.", "error");
+  } finally {
+    if (form) form.removeAttribute("aria-busy");
+    if (submit) {
+      submit.disabled = false;
+      submit.innerHTML = originalLabel;
+    }
+  }
+}
+
 function initContactForm() {
   const form = $("contactForm");
   if (!form) return;
-  const submit = $("contactSubmit");
-  const originalLabel = submit ? submit.innerHTML : "";
 
   contactFields.forEach((id) => {
     const input = $(id);
@@ -1584,60 +1991,13 @@ function initContactForm() {
     });
   });
   updateMessageCount();
+  form.addEventListener("submit", submitComment);
+}
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    setFormStatus("");
-    if (!validateContactForm(true)) {
-      setFormStatus("Periksa kembali kolom yang ditandai, lalu kirim lagi.", "error");
-      return;
-    }
-
-    const name = $("contactName") ? $("contactName").value.trim() : "";
-    const email = $("contactEmail") ? $("contactEmail").value.trim() : "";
-    const message = $("contactMessage") ? $("contactMessage").value.trim() : "";
-    const mailto = buildMailto(name, email, message);
-
-    if (!window.emailjs || typeof window.emailjs.send !== "function") {
-      setFormStatus("Layanan email belum siap. Kamu tetap bisa mengirim pesan lewat email.", "error", {
-        href: mailto,
-        label: "Buka aplikasi email",
-      });
-      return;
-    }
-
-    if (submit) {
-      submit.disabled = true;
-      submit.innerHTML = '<span class="btn-label">Mengirim…</span>';
-    }
-    form.setAttribute("aria-busy", "true");
-    setFormStatus("Sedang mengirim pesan…", "");
-
-    window.emailjs.send(
-      EMAILJS_SERVICE_ID,
-      EMAILJS_TEMPLATE_ID,
-      { from_name: name, from_email: email, message, reply_to: email },
-      { publicKey: EMAILJS_PUBLIC_KEY }
-    ).then(() => {
-      setFormStatus("Pesan berhasil dikirim. Terima kasih sudah menghubungi RPL B!", "success");
-      form.reset();
-      contactFields.forEach((id) => setFieldError($(id), ""));
-      updateMessageCount();
-      showToast("Pesan terkirim ✓");
-    }).catch((error) => {
-      console.error("EmailJS error:", error);
-      setFormStatus("Pesan belum terkirim. Coba lagi atau kirim lewat email langsung.", "error", {
-        href: mailto,
-        label: "Kirim lewat email",
-      });
-    }).finally(() => {
-      form.setAttribute("aria-busy", "false");
-      if (submit) {
-        submit.disabled = false;
-        submit.innerHTML = originalLabel;
-      }
-    });
-  });
+function initComments() {
+  loadComments();
+  const retry = $("commentRetry");
+  if (retry) retry.addEventListener("click", loadComments);
 }
 
 /* Sembunyikan pemutar musik mengambang saat pengguna mengisi formulir
@@ -1707,10 +2067,6 @@ let scrollTicking = false;
 
 function handleScroll() {
   const top = window.scrollY || document.documentElement.scrollTop;
-  const height = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = $("progressBar");
-  if (progress) progress.style.width = `${height > 0 ? Math.min(100, (top / height) * 100) : 0}%`;
-
   const backTop = $("backTop");
   if (backTop) backTop.classList.toggle("visible", top > 320);
 
@@ -1908,6 +2264,16 @@ function initGridInteractions() {
     });
   }
 
+  const secretGrid = $("secretGrid");
+  if (secretGrid) {
+    secretGrid.addEventListener("click", (event) => {
+      const card = event.target.closest(".secret-card");
+      if (!card || card.classList.contains("error")) return;
+      const index = Number(card.dataset.index);
+      if (Number.isInteger(index)) openLightbox(index, "secret");
+    });
+  }
+
   const memberStage = $("memberStage");
   const galleryStage = $("galleryStage");
   bindSwipe(memberStage, nextMember, prevMember);
@@ -1949,12 +2315,14 @@ function init() {
   renderPlaylist();
   initPlayer();
   initContactForm();
+  initComments();
   initPlayerSuppression();
   initReveal();
   initPageNavigation();
   initScroll();
   initKeyboard();
   initGridInteractions();
+  initSecret();
   syncSearchClear();
 }
 
