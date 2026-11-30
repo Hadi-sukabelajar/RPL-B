@@ -4213,25 +4213,25 @@ footer {
   .hero-layout {
     grid-template-columns: 1fr;
     gap: 30px;
-    text-align: center;
+    text-align: left;
   }
 
   .hero-copy {
     max-width: 650px;
-    margin: 0 auto;
+    margin: 0;
   }
 
   .hero-desc {
-    margin-inline: auto;
+    margin-inline: 0;
   }
 
   .hero-stats {
     max-width: 620px;
-    margin-inline: auto;
+    margin-inline: 0;
   }
 
   .hero-btns {
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .hero-visual {
@@ -4245,7 +4245,7 @@ footer {
   }
 
   .hero-stage {
-    margin: 0 auto;
+    margin: 0;
   }
 
   .code-window {
@@ -4258,7 +4258,7 @@ footer {
     right: auto;
     bottom: auto;
     width: min(430px, 100%);
-    margin: 12px auto 0;
+    margin: 12px 0 0;
     animation: none;
   }
 
@@ -5641,20 +5641,15 @@ html.no-js .hero-stats[aria-busy="true"] .stat-num {
   }
 
   .chip-ring {
-    position: static;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    width: auto;
-    height: auto;
-    border: 0;
-    transform: none;
+    --r: clamp(112px, 34vw, 150px);
+    position: absolute;
+    display: block;
+    width: calc(var(--r) * 2);
+    height: calc(var(--r) * 2);
   }
 
   .chip-ring > .hero-chip:nth-child(n) {
-    position: static;
-    animation: none;
+    position: absolute;
   }
 }
 
@@ -6394,16 +6389,22 @@ body {
   }
 
   .chip-ring {
+    --r: clamp(128px, calc(50vw - 40px), 145px);
     gap: 6px;
   }
 
   .hero-chip {
-    padding: 5px 8px;
-    font-size: 0.58rem;
+    padding: 4px 6px;
+    font-size: 0.52rem;
+  }
+
+  #codeRain {
+    opacity: 0.65;
   }
 
   .hero-stage {
-    width: 100%;
+    width: min(210px, calc(100vw - 150px));
+    margin: 0 auto;
   }
 
   .code-body {
@@ -6584,6 +6585,14 @@ body {
 }
 
 @media (max-width: 380px) {
+  .code-line {
+    font-size: 0.52rem;
+  }
+
+  .code-line .ln {
+    margin-right: 6px;
+  }
+
   .hero-btns {
     flex-direction: column;
   }

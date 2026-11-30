@@ -11,8 +11,7 @@
   if (!canvas) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const smallScreen = window.matchMedia("(max-width: 640px)").matches;
-  if (reduceMotion || smallScreen) {
+  if (reduceMotion) {
     canvas.hidden = true;
     return;
   }
