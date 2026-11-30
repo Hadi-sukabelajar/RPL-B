@@ -66,8 +66,15 @@
     canvas.width = Math.ceil(window.innerWidth * dpr);
     canvas.height = Math.ceil(window.innerHeight * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(20, Math.max(7, Math.floor(window.innerWidth / 120)));
-    drops = Array.from({ length: count }, createDrop);
+    const smallScreen = window.innerWidth <= 640;
+    const count = smallScreen
+      ? 12
+      : Math.min(20, Math.max(7, Math.floor(window.innerWidth / 120)));
+    drops = Array.from({ length: count }, () => {
+      const drop = createDrop();
+      if (smallScreen) drop.y = Math.random() * window.innerHeight;
+      return drop;
+    });
   }
 
   function draw(time) {

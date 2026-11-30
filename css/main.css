@@ -1926,23 +1926,23 @@ footer {
 
   .hero-layout {
     grid-template-columns: 1fr;
-    text-align: center;
+    text-align: left;
   }
 
   .hero-copy {
-    text-align: center;
+    text-align: left;
   }
 
   .hero-desc {
-    margin-inline: auto;
+    margin-inline: 0;
   }
 
   .hero-stats {
-    margin-inline: auto;
+    margin-inline: 0;
   }
 
   .hero-btns {
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .hero-visual {
@@ -5641,15 +5641,21 @@ html.no-js .hero-stats[aria-busy="true"] .stat-num {
   }
 
   .chip-ring {
-    --r: clamp(112px, 34vw, 150px);
-    position: absolute;
-    display: block;
-    width: calc(var(--r) * 2);
-    height: calc(var(--r) * 2);
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    height: auto;
+    margin-bottom: 16px;
+    border: 0;
+    transform: none;
   }
 
   .chip-ring > .hero-chip:nth-child(n) {
-    position: absolute;
+    position: static;
+    animation: none;
   }
 }
 
@@ -6389,22 +6395,36 @@ body {
   }
 
   .chip-ring {
-    --r: clamp(128px, calc(50vw - 40px), 145px);
-    gap: 6px;
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    height: auto;
+    margin-bottom: 16px;
+    border: 0;
+    transform: none;
+  }
+
+  .chip-ring > .hero-chip:nth-child(n) {
+    position: static;
+    animation: none;
   }
 
   .hero-chip {
-    padding: 4px 6px;
-    font-size: 0.52rem;
+    padding: 5px 8px;
+    font-size: 0.58rem;
   }
 
   #codeRain {
-    opacity: 0.65;
+    z-index: -1;
+    opacity: 0.5;
   }
 
   .hero-stage {
-    width: min(210px, calc(100vw - 150px));
-    margin: 0 auto;
+    width: 100%;
+    margin: 0;
   }
 
   .code-body {
@@ -6585,12 +6605,20 @@ body {
 }
 
 @media (max-width: 380px) {
+  .chip-ring {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    gap: 8px;
+    width: min(250px, 100%);
+  }
+
   .code-line {
-    font-size: 0.52rem;
+    font-size: 0.56rem;
   }
 
   .code-line .ln {
-    margin-right: 6px;
+    margin-right: 7px;
   }
 
   .hero-btns {
