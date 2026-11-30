@@ -290,6 +290,10 @@
 
     <header class="site-header">
       <nav aria-label="Navigasi utama">
+        <a class="nav-logo" href="#home" aria-label="RPL B, kembali ke atas">
+          <span class="nav-logo-mark" aria-hidden="true">R</span>
+          <span class="nav-logo-text">RPL B</span>
+        </a>
         <ul class="nav-links">
           <li><a href="#home" class="active" aria-current="page">Home</a></li>
           <li><a href="#tentang">Tentang kami</a></li>
@@ -304,9 +308,10 @@
             class="icon-btn"
             id="musicBtn"
             type="button"
-            onclick="mpTogglePlay()"
-            title="Putar musik"
-            aria-label="Putar musik RPL B"
+            onclick="handleMusicControl()"
+            title="Musik RPL B"
+            aria-label="Musik RPL B"
+            aria-controls="mpPanel"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round" />

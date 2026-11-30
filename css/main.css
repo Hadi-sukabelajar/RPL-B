@@ -6099,20 +6099,21 @@ html.no-js .hero-stats[aria-busy="true"] .stat-num {
   .timeline::before {
     top: 4px;
     bottom: 4px;
-    left: 19px;
+    left: 20px;
     transform: none;
   }
 
   .timeline-item,
+  .timeline-item.left,
   .timeline-item.right {
     width: 100%;
-    margin-bottom: 18px;
+    margin: 0 0 18px;
     padding: 0 0 0 54px;
   }
 
   .timeline-item .timeline-dot,
   .timeline-item.right .timeline-dot {
-    top: 0;
+    top: 8px;
     right: auto;
     left: 0;
     width: 40px;
@@ -6130,7 +6131,7 @@ html.no-js .hero-stats[aria-busy="true"] .stat-num {
   }
 
   .timeline-index {
-    font-size: 3rem;
+    display: none;
   }
 }
 
@@ -6361,6 +6362,15 @@ body {
     padding-left: 20px;
   }
 
+  .site-header nav,
+  .site-header nav.scrolled {
+    background: #0a0d0c;
+  }
+
+  #kegiatan {
+    padding-top: 48px;
+  }
+
   #home {
     padding-top: calc(var(--nav-h) + 28px);
     padding-bottom: 40px;
@@ -6415,10 +6425,11 @@ body {
   }
 
   .timeline::before {
-    left: 18px;
+    left: 19px;
   }
 
   .timeline-item,
+  .timeline-item.left,
   .timeline-item.right {
     padding-left: 46px;
   }
@@ -6492,13 +6503,25 @@ body {
     min-height: 48px;
   }
 
+  body {
+    padding-bottom: 70px;
+  }
+
   #music-player {
+    right: max(12px, env(safe-area-inset-right));
+    left: auto;
     bottom: max(12px, env(safe-area-inset-bottom));
     width: calc(100vw - 24px);
+    transform: none;
+  }
+
+  #music-player.is-suppressed {
+    transform: translateY(calc(100% + 24px));
   }
 
   #music-player.collapsed {
-    width: min(210px, calc(100vw - 24px));
+    display: none;
+    width: min(190px, calc(100vw - 24px));
     height: 44px;
   }
 
@@ -6513,6 +6536,36 @@ body {
 
   .mp-mini-artist {
     font-size: 0.56rem;
+  }
+
+  #music-player.collapsed .mp-collapsed-btn {
+    width: 100%;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  #music-player.collapsed .mp-mini-play-btn {
+    display: none;
+  }
+
+  .footer-links a {
+    padding: 12px 0;
+  }
+
+  .secret-trigger {
+    min-height: 44px;
+    padding: 12px 0;
+  }
+
+  .modal-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-group label {
+    padding: 12px 0;
   }
 
   .mp-mini-play-btn {

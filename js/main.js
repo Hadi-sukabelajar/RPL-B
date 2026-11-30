@@ -11,7 +11,8 @@
   if (!canvas) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduceMotion) {
+  const smallScreen = window.matchMedia("(max-width: 640px)").matches;
+  if (reduceMotion || smallScreen) {
     canvas.hidden = true;
     return;
   }
@@ -1553,6 +1554,9 @@ function collapsePlayer() {
   player.classList.add("collapsed");
   const expand = $("mpExpandBtn");
   if (expand) expand.setAttribute("aria-expanded", "false");
+  if (window.matchMedia("(max-width: 640px)").matches && $("musicBtn")) {
+    $("musicBtn").setAttribute("aria-expanded", "false");
+  }
 }
 
 function expandPlayer() {
@@ -1561,6 +1565,18 @@ function expandPlayer() {
   player.classList.remove("collapsed");
   const expand = $("mpExpandBtn");
   if (expand) expand.setAttribute("aria-expanded", "true");
+  if (window.matchMedia("(max-width: 640px)").matches && $("musicBtn")) {
+    $("musicBtn").setAttribute("aria-expanded", "true");
+  }
+}
+
+function handleMusicControl() {
+  if (window.matchMedia("(max-width: 640px)").matches) {
+    expandPlayer();
+    return;
+  }
+
+  mpTogglePlay();
 }
 
 function initPlayer() {
