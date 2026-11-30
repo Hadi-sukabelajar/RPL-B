@@ -5637,25 +5637,13 @@ html.no-js .hero-stats[aria-busy="true"] .stat-num {
 
 @media (max-width: 920px) {
   .hero-visual {
-    min-height: 0;
+    display: grid;
+    place-items: center;
+    min-height: 380px;
   }
 
-  .chip-ring {
-    position: static;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    width: auto;
-    height: auto;
-    margin-bottom: 16px;
-    border: 0;
-    transform: none;
-  }
-
-  .chip-ring > .hero-chip:nth-child(n) {
-    position: static;
-    animation: none;
+  .ring-outer {
+    --r: clamp(130px, 22vw, 180px);
   }
 }
 
@@ -6391,30 +6379,22 @@ body {
   }
 
   .hero-visual {
+    min-height: 330px;
     margin-top: 4px;
   }
 
-  .chip-ring {
-    position: static;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    width: auto;
-    height: auto;
-    margin-bottom: 16px;
-    border: 0;
-    transform: none;
+  .ring-outer {
+    --r: 124px;
   }
 
-  .chip-ring > .hero-chip:nth-child(n) {
-    position: static;
-    animation: none;
+  .chip-ring {
+    z-index: 3;
+    border-color: transparent;
   }
 
   .hero-chip {
-    padding: 5px 8px;
-    font-size: 0.58rem;
+    padding: 2px 5px;
+    font-size: 0.48rem;
   }
 
   #codeRain {
@@ -6423,26 +6403,42 @@ body {
   }
 
   .hero-stage {
-    width: 100%;
+    width: 180px;
     margin: 0;
   }
 
+  .window-head {
+    padding: 8px 12px;
+  }
+
   .code-body {
-    padding: 14px 10px 18px;
-    gap: 8px;
+    padding: 8px 8px 10px;
+    gap: 4px;
   }
 
   .code-line {
-    font-size: 0.6rem;
+    font-size: 0.5rem;
+    line-height: 1.4;
   }
 
   .code-line .ln {
-    margin-right: 9px;
+    margin-right: 6px;
   }
 
   .terminal-card {
     width: 100%;
-    margin-top: 10px;
+    margin-top: 8px;
+    padding: 8px 10px;
+  }
+
+  .terminal-card strong {
+    margin-bottom: 5px;
+    font-size: 0.6rem;
+  }
+
+  .terminal-card span {
+    font-size: 0.64rem;
+    line-height: 1.35;
   }
 
   .timeline::before {
@@ -6604,17 +6600,23 @@ body {
   }
 }
 
-@media (max-width: 380px) {
-  .chip-ring {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    justify-items: center;
-    gap: 8px;
-    width: min(250px, 100%);
+@media (min-width: 391px) and (max-width: 640px) {
+  .ring-outer {
+    --r: 145px;
+  }
+
+  .hero-stage {
+    width: 210px;
   }
 
   .code-line {
     font-size: 0.56rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .code-line {
+    font-size: 0.48rem;
   }
 
   .code-line .ln {
