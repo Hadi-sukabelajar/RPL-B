@@ -784,13 +784,15 @@ section {
 
 @keyframes windowFloat {
   50% {
-    transform: rotateY(-5deg) rotateX(3deg) translateY(-18px);
+    transform: translate3d(var(--shift-x), calc(-18px + var(--lift)), 0)
+      rotateY(calc(-5deg + var(--tilt-y))) rotateX(calc(3deg + var(--tilt-x)));
   }
 }
 
 @keyframes terminalFloat {
   50% {
-    transform: translateY(-14px) translateX(-8px);
+    transform: translate3d(calc(-8px + var(--shift-x)), calc(-14px + var(--lift)), 0)
+      rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
   }
 }
 
@@ -5598,27 +5600,27 @@ html.no-js .hero-stats[aria-busy="true"] .stat-num {
 }
 
 .ring-outer > .hero-chip:nth-child(1) {
-  animation: chipSpin 18s linear infinite;
+  animation: chipSpin 21s linear infinite;
 }
 
 .ring-outer > .hero-chip:nth-child(2) {
-  animation: chipSpin 18s linear infinite -3s;
+  animation: chipSpin 21s linear infinite -3.5s;
 }
 
 .ring-outer > .hero-chip:nth-child(3) {
-  animation: chipSpin 18s linear infinite -6s;
+  animation: chipSpin 21s linear infinite -7s;
 }
 
 .ring-outer > .hero-chip:nth-child(4) {
-  animation: chipSpin 18s linear infinite -9s;
+  animation: chipSpin 21s linear infinite -10.5s;
 }
 
 .ring-outer > .hero-chip:nth-child(5) {
-  animation: chipSpin 18s linear infinite -12s;
+  animation: chipSpin 21s linear infinite -14s;
 }
 
 .ring-outer > .hero-chip:nth-child(6) {
-  animation: chipSpin 18s linear infinite -15s;
+  animation: chipSpin 21s linear infinite -17.5s;
 }
 
 .hero-chip.mysql {
@@ -6630,5 +6632,40 @@ body {
   .hero-btns .btn-primary,
   .hero-btns .btn-ghost {
     width: 100%;
+  }
+}
+
+/* ---------- Tilt 3D hero mengikuti kursor (desktop saja) ---------- */
+.code-window,
+.terminal-card,
+.chip-ring {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --lift: 0px;
+  --shift-x: 0px;
+  --shift-y: 0px;
+}
+
+@media (min-width: 921px) and (hover: hover) and (pointer: fine) {
+  .code-window,
+  .terminal-card,
+  .chip-ring {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .code-window {
+    transform: translate3d(var(--shift-x), var(--lift), 0)
+      rotateY(calc(-6deg + var(--tilt-y))) rotateX(calc(2deg + var(--tilt-x)));
+  }
+
+  .terminal-card {
+    transform: translate3d(var(--shift-x), var(--lift), 0) rotateX(var(--tilt-x))
+      rotateY(var(--tilt-y));
+  }
+
+  .chip-ring {
+    transform: translate(-50%, -50%) translate3d(var(--shift-x), var(--shift-y), 0)
+      rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
   }
 }

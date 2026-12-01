@@ -2332,6 +2332,117 @@ function initPageNavigation() {
   });
 }
 
+function initHeroTilt() {
+  if (reduceMotion) return;
+
+  const hero = document.querySelector(".hero-visual");
+  if (!hero) return;
+
+  const hoverCapable = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const wideEnough = window.matchMedia("(min-width: 921px)");
+  if (!hoverCapable.matches || !wideEnough.matches) return;
+
+  const layers = [
+    { el: hero.querySelector(".chip-ring"), tilt: 4.5, shift: 3, proximity: false },
+    { el: hero.querySelector(".code-window"), tilt: 8, shift: 6, proximity: true },
+    { el: hero.querySelector(".terminal-card"), tilt: 6, shift: 5, proximity: true },
+  ].filter((layer) => layer.el);
+  if (!layers.length) return;
+
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const eased = layers.map(() => ({ x: 0, y: 0, lift: 0, shiftX: 0, shiftY: 0 }));
+  let pointerX = 0;
+  let pointerY = 0;
+  let inside = false;
+  let frame = 0;
+
+  function render() {
+    frame = 0;
+    if (!hoverCapable.matches || !wideEnough.matches) inside = false;
+
+    const rect = hero.getBoundingClientRect();
+    const nx = inside
+      ? clamp((pointerX - (rect.left + rect.width / 2)) / (rect.width / 2 || 1), -1, 1)
+      : 0;
+    const ny = inside
+      ? clamp((pointerY - (rect.top + rect.height / 2)) / (rect.height / 2 || 1), -1, 1)
+      : 0;
+
+    let moving = false;
+
+    layers.forEach((layer, index) => {
+      const state = eased[index];
+      let strength = inside ? 0.7 : 0;
+
+      if (inside && layer.proximity) {
+        const box = layer.el.getBoundingClientRect();
+        const dx = pointerX - (box.left + box.width / 2);
+        const dy = pointerY - (box.top + box.height / 2);
+        const radius = Math.max(box.width, box.height) * 0.75 + 80;
+        const falloff = clamp(1 - Math.hypot(dx, dy) / radius, 0, 1);
+        strength = falloff * falloff * (3 - 2 * falloff);
+      }
+
+      const targetY = nx * layer.tilt * strength;
+      const targetX = -ny * layer.tilt * strength;
+      const targetLift = -layer.shift * 0.5 * strength;
+      const targetShiftX = nx * layer.shift * strength;
+      const targetShiftY = ny * layer.shift * strength;
+
+      state.x += (targetX - state.x) * 0.14;
+      state.y += (targetY - state.y) * 0.14;
+      state.lift += (targetLift - state.lift) * 0.14;
+      state.shiftX += (targetShiftX - state.shiftX) * 0.14;
+      state.shiftY += (targetShiftY - state.shiftY) * 0.14;
+
+      const style = layer.el.style;
+      style.setProperty("--tilt-x", `${state.x.toFixed(2)}deg`);
+      style.setProperty("--tilt-y", `${state.y.toFixed(2)}deg`);
+      style.setProperty("--lift", `${state.lift.toFixed(2)}px`);
+      style.setProperty("--shift-x", `${state.shiftX.toFixed(2)}px`);
+      style.setProperty("--shift-y", `${state.shiftY.toFixed(2)}px`);
+
+      if (
+        Math.abs(targetX - state.x) > 0.01 ||
+        Math.abs(targetY - state.y) > 0.01 ||
+        Math.abs(targetLift - state.lift) > 0.01 ||
+        Math.abs(targetShiftX - state.shiftX) > 0.01 ||
+        Math.abs(targetShiftY - state.shiftY) > 0.01
+      ) {
+        moving = true;
+      }
+    });
+
+    if (moving) frame = requestAnimationFrame(render);
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(render);
+  }
+
+  hero.addEventListener(
+    "pointermove",
+    (event) => {
+      if (!hoverCapable.matches || !wideEnough.matches) return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      inside = true;
+      schedule();
+    },
+    { passive: true }
+  );
+
+  hero.addEventListener("pointerleave", () => {
+    inside = false;
+    schedule();
+  });
+
+  window.addEventListener("blur", () => {
+    inside = false;
+    schedule();
+  });
+}
+
 function init() {
   syncDataCounts();
   renderWaliKelas();
@@ -2344,6 +2455,7 @@ function init() {
   initComments();
   initPlayerSuppression();
   initReveal();
+  initHeroTilt();
   initPageNavigation();
   initScroll();
   initKeyboard();
