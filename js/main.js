@@ -2342,9 +2342,9 @@ function initHeroTilt() {
   if (!wideEnough.matches) return;
 
   const layers = [
-    { el: hero.querySelector(".chip-ring"), kind: "ring", tilt: 4.5, shift: 3, float: 0 },
-    { el: hero.querySelector(".code-window"), kind: "code", tilt: 8, shift: 6, float: 8 },
-    { el: hero.querySelector(".terminal-card"), kind: "terminal", tilt: 6, shift: 5, float: 3 },
+    { el: hero.querySelector(".chip-ring"), kind: "ring", tilt: 12, shift: 8, float: 0 },
+    { el: hero.querySelector(".code-window"), kind: "code", tilt: 22, shift: 16, float: 8 },
+    { el: hero.querySelector(".terminal-card"), kind: "terminal", tilt: 18, shift: 13, float: 3 },
   ].filter((layer) => layer.el);
   if (!layers.length) return;
 
@@ -2387,13 +2387,13 @@ function initHeroTilt() {
 
     layers.forEach((layer, index) => {
       const state = eased[index];
-      let strength = inside ? 0.7 : 0;
+      let strength = inside ? 1 : 0;
 
       if (inside) {
         const box = layer.el.getBoundingClientRect();
         const dx = pointerX - (box.left + box.width / 2);
         const dy = pointerY - (box.top + box.height / 2);
-        const radius = Math.max(box.width, box.height) * 0.75 + 80;
+        const radius = Math.max(box.width, box.height) + 120;
         const falloff = clamp(1 - Math.hypot(dx, dy) / radius, 0, 1);
         strength = falloff * falloff * (3 - 2 * falloff);
       }
@@ -2404,11 +2404,11 @@ function initHeroTilt() {
       const targetShiftX = nx * layer.shift * strength;
       const targetShiftY = ny * layer.shift * strength;
 
-      state.x += (targetX - state.x) * 0.14;
-      state.y += (targetY - state.y) * 0.14;
-      state.lift += (targetLift - state.lift) * 0.14;
-      state.shiftX += (targetShiftX - state.shiftX) * 0.14;
-      state.shiftY += (targetShiftY - state.shiftY) * 0.14;
+      state.x += (targetX - state.x) * 0.2;
+      state.y += (targetY - state.y) * 0.2;
+      state.lift += (targetLift - state.lift) * 0.2;
+      state.shiftX += (targetShiftX - state.shiftX) * 0.2;
+      state.shiftY += (targetShiftY - state.shiftY) * 0.2;
 
       const floatY = layer.float ? Math.sin(now * 0.0009 + index) * layer.float : 0;
       writeTransform(layer, state, floatY);

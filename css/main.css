@@ -6648,7 +6648,7 @@ body {
 
 @media (min-width: 921px) {
   .hero-stage {
-    perspective: 900px;
+    perspective: 620px;
   }
 
   .code-window,
