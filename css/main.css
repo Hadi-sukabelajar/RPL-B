@@ -6646,12 +6646,22 @@ body {
   --shift-y: 0px;
 }
 
-@media (min-width: 921px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 921px) {
+  .hero-stage {
+    perspective: 900px;
+  }
+
   .code-window,
   .terminal-card,
   .chip-ring {
     transform-style: preserve-3d;
     will-change: transform;
+  }
+
+  /* Transform dijalankan JS supaya animasi CSS tidak menimpa rotasi 3D. */
+  .code-window,
+  .terminal-card {
+    animation: none;
   }
 
   .code-window {

@@ -2338,14 +2338,13 @@ function initHeroTilt() {
   const hero = document.querySelector(".hero-visual");
   if (!hero) return;
 
-  const hoverCapable = window.matchMedia("(hover: hover) and (pointer: fine)");
   const wideEnough = window.matchMedia("(min-width: 921px)");
-  if (!hoverCapable.matches || !wideEnough.matches) return;
+  if (!wideEnough.matches) return;
 
   const layers = [
-    { el: hero.querySelector(".chip-ring"), tilt: 4.5, shift: 3, proximity: false },
-    { el: hero.querySelector(".code-window"), tilt: 8, shift: 6, proximity: true },
-    { el: hero.querySelector(".terminal-card"), tilt: 6, shift: 5, proximity: true },
+    { el: hero.querySelector(".chip-ring"), kind: "ring", tilt: 4.5, shift: 3, float: 0 },
+    { el: hero.querySelector(".code-window"), kind: "code", tilt: 8, shift: 6, float: 8 },
+    { el: hero.querySelector(".terminal-card"), kind: "terminal", tilt: 6, shift: 5, float: 3 },
   ].filter((layer) => layer.el);
   if (!layers.length) return;
 
@@ -2354,11 +2353,29 @@ function initHeroTilt() {
   let pointerX = 0;
   let pointerY = 0;
   let inside = false;
+  let visible = true;
+  let running = !document.hidden;
   let frame = 0;
 
-  function render() {
+  function writeTransform(layer, state, floatY) {
+    const sx = state.shiftX.toFixed(2);
+    const sy = state.shiftY.toFixed(2);
+    const y = (state.lift + floatY).toFixed(2);
+    const rx = state.x.toFixed(2);
+    const ry = state.y.toFixed(2);
+
+    if (layer.kind === "ring") {
+      layer.el.style.transform = `translate(-50%, -50%) translate(${sx}px, ${sy}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    } else if (layer.kind === "code") {
+      layer.el.style.transform = `translate(${sx}px, ${y}px) rotateY(${(-6 + state.y).toFixed(2)}deg) rotateX(${(2 + state.x).toFixed(2)}deg)`;
+    } else {
+      layer.el.style.transform = `translate(${sx}px, ${y}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    }
+  }
+
+  function render(now) {
     frame = 0;
-    if (!hoverCapable.matches || !wideEnough.matches) inside = false;
+    if (!running || !visible || !wideEnough.matches) return;
 
     const rect = hero.getBoundingClientRect();
     const nx = inside
@@ -2368,13 +2385,11 @@ function initHeroTilt() {
       ? clamp((pointerY - (rect.top + rect.height / 2)) / (rect.height / 2 || 1), -1, 1)
       : 0;
 
-    let moving = false;
-
     layers.forEach((layer, index) => {
       const state = eased[index];
       let strength = inside ? 0.7 : 0;
 
-      if (inside && layer.proximity) {
+      if (inside) {
         const box = layer.el.getBoundingClientRect();
         const dx = pointerX - (box.left + box.width / 2);
         const dy = pointerY - (box.top + box.height / 2);
@@ -2395,52 +2410,55 @@ function initHeroTilt() {
       state.shiftX += (targetShiftX - state.shiftX) * 0.14;
       state.shiftY += (targetShiftY - state.shiftY) * 0.14;
 
-      const style = layer.el.style;
-      style.setProperty("--tilt-x", `${state.x.toFixed(2)}deg`);
-      style.setProperty("--tilt-y", `${state.y.toFixed(2)}deg`);
-      style.setProperty("--lift", `${state.lift.toFixed(2)}px`);
-      style.setProperty("--shift-x", `${state.shiftX.toFixed(2)}px`);
-      style.setProperty("--shift-y", `${state.shiftY.toFixed(2)}px`);
-
-      if (
-        Math.abs(targetX - state.x) > 0.01 ||
-        Math.abs(targetY - state.y) > 0.01 ||
-        Math.abs(targetLift - state.lift) > 0.01 ||
-        Math.abs(targetShiftX - state.shiftX) > 0.01 ||
-        Math.abs(targetShiftY - state.shiftY) > 0.01
-      ) {
-        moving = true;
-      }
+      const floatY = layer.float ? Math.sin(now * 0.0009 + index) * layer.float : 0;
+      writeTransform(layer, state, floatY);
     });
 
-    if (moving) frame = requestAnimationFrame(render);
+    frame = requestAnimationFrame(render);
   }
 
   function schedule() {
-    if (!frame) frame = requestAnimationFrame(render);
+    if (!frame && running && visible) frame = requestAnimationFrame(render);
   }
 
   hero.addEventListener(
     "pointermove",
     (event) => {
-      if (!hoverCapable.matches || !wideEnough.matches) return;
+      if (!wideEnough.matches || event.pointerType === "touch") return;
       pointerX = event.clientX;
       pointerY = event.clientY;
       inside = true;
-      schedule();
     },
     { passive: true }
   );
 
   hero.addEventListener("pointerleave", () => {
     inside = false;
-    schedule();
   });
 
   window.addEventListener("blur", () => {
     inside = false;
-    schedule();
   });
+
+  document.addEventListener("visibilitychange", () => {
+    running = !document.hidden;
+    if (running) schedule();
+    else if (frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+  });
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      if (visible) schedule();
+      else inside = false;
+    });
+    observer.observe(hero);
+  }
+
+  schedule();
 }
 
 function init() {
