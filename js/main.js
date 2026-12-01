@@ -551,6 +551,7 @@ const playlist = [
   { file: "hari-bersamanya.mp3", title: "Hari Bersamanya", artist: "Sheila On 7" },
   { file: "count-on-me.mp3", title: "Count on Me", artist: "Bruno Mars" },
   { file: "sahabat-sejati.mp3", title: "Sahabat Sejati", artist: "Sheila On 7" },
+  { file: "sekian-terima-kasih.mp3", title: "Sekian, Terima Kasih", artist: "The Jeblogs & Lealona" },
 ].map((track) => ({ ...track, file: `${ASSET_PATHS.audio}${track.file}` }));
 
 /* ------------------------------------------------------------
