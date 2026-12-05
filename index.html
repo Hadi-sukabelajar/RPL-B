@@ -6,7 +6,7 @@
     <title>RPL B — SMKN 2 Subang | STEMPERT</title>
     <meta
       name="description"
-      content="Website resmi kelas RPL B SMKN 2 Subang (STEMPERT). Kenali 38 taruna/i, wali kelas, galeri kegiatan, dan perjalanan keluarga Rekayasa Perangkat Lunak B."
+      content="Website resmi kelas RPL B SMKN 2 Subang (STEMPERT). Kenali 38 taruna/i, wali kelas, galeri kegiatan, dan perjalanan keluarga Software Engineering B."
     />
     <meta name="theme-color" content="#070b0d" />
     <meta name="color-scheme" content="dark" />
@@ -19,20 +19,20 @@
     <meta property="og:title" content="RPL B — SMKN 2 Subang | STEMPERT" />
     <meta
       property="og:description"
-      content="Keluarga kecil yang solid: 38 taruna/i Rekayasa Perangkat Lunak B SMKN 2 Subang."
+      content="Keluarga kecil yang solid: 38 taruna/i Software Engineering B SMKN 2 Subang."
     />
     <meta
       property="og:image"
       content="https://rpl-b.vercel.app/assets/images/family-rplb.jpg"
     />
     <meta property="og:image:alt" content="Foto keluarga kelas RPL B SMKN 2 Subang" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="900" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="853" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="RPL B — SMKN 2 Subang | STEMPERT" />
     <meta
       name="twitter:description"
-      content="38 taruna/i Rekayasa Perangkat Lunak B SMKN 2 Subang. Satu kelas, satu keluarga, satu cerita."
+      content="38 taruna/i Software Engineering B SMKN 2 Subang. Satu kelas, satu keluarga, satu cerita."
     />
     <meta
       name="twitter:image"
@@ -59,9 +59,9 @@
       href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/main.css?v=20261201f" />
+    <link rel="stylesheet" href="css/main.css?v=20261205a" />
     <script src="js/comments-config.js?v=20261129b" defer></script>
-    <script src="js/main.js?v=20261201f" defer></script>
+    <script src="js/main.js?v=20261205a" defer></script>
 
     <script type="application/ld+json">
       {
@@ -301,21 +301,6 @@
         </ul>
         <div class="nav-right">
           <button
-            class="icon-btn"
-            id="musicBtn"
-            type="button"
-            onclick="handleMusicControl()"
-            title="Musik RPL B"
-            aria-label="Musik RPL B"
-            aria-controls="mpPanel"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round" />
-              <circle cx="6" cy="18" r="3" />
-              <circle cx="18" cy="16" r="3" />
-            </svg>
-          </button>
-          <button
             class="hamburger"
             id="hamburgerBtn"
             type="button"
@@ -349,26 +334,14 @@
       <section id="home" aria-labelledby="heroTitle">
         <div class="hero-layout">
           <div class="hero-copy">
+            <p class="hero-kicker">SMKN 2 SUBANG · STEMPERT</p>
             <h1 class="hero-title" id="heroTitle">
-              <span class="hero-title-main">Rekayasa Perangkat Lunak <span class="grad">B</span></span>
+              <span class="hero-title-main">Software Engineering <span class="grad">B</span></span>
             </h1>
             <p class="hero-desc">
               38 taruna/i RPL B SMKN 2 Subang — satu kelas, satu keluarga.
             </p>
-            <div class="hero-btns">
-              <a class="btn-primary" href="#gallery">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M12 3v18M3 12h18" stroke-linecap="round" />
-                </svg>
-                Lihat Momen
-              </a>
-              <a class="btn-ghost" href="#anggota">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                Lihat Taruna/i
-              </a>
-            </div>
+
           </div>
 
           <div class="hero-visual" aria-hidden="true">
@@ -416,14 +389,24 @@
         </div>
         <div class="about-grid">
           <div class="about-img reveal">
-            <img
-              src="assets/images/family-rplb.jpg"
-              alt="Foto keluarga kelas RPL B SMKN 2 Subang"
-              width="1200"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            />
+            <picture>
+              <source
+                srcset="
+                  assets/images/opt/640/family-rplb.webp 640w,
+                  assets/images/opt/1280/family-rplb.webp 1280w
+                "
+                sizes="(max-width: 920px) 100vw, 50vw"
+                type="image/webp"
+              />
+              <img
+                src="assets/images/family-rplb.jpg"
+                alt="Foto keluarga kelas RPL B SMKN 2 Subang"
+                width="1280"
+                height="853"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
           </div>
           <div class="about-text reveal">
             <div class="about-kicker">// SIAPA KAMI</div>
@@ -433,7 +416,7 @@
               yang solid, kreatif, dan siap berkembang bersama.
             </p>
             <p>
-              Program Keahlian Rekayasa Perangkat Lunak membekali kami dengan
+              Program Keahlian Software Engineering membekali kami dengan
               kemampuan coding, desain sistem, dan pengembangan aplikasi yang
               relevan dengan kebutuhan industri.
             </p>
@@ -554,7 +537,7 @@
             Momen-momen berharga yang mengabadikan perjalanan kita bersama.
           </p>
         </div>
-        <p class="result-status" id="galleryStatus" role="status">70 momen terabadikan</p>
+        <p class="result-status" id="galleryStatus" role="status">107 momen terabadikan</p>
         <div
           class="coverflow-wrap reveal"
           role="region"
@@ -570,7 +553,7 @@
                 <path d="m15 18-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </button>
-            <div class="coverflow-count" id="galleryCount" aria-live="polite">1 / 70</div>
+            <div class="coverflow-count" id="galleryCount" aria-live="polite">1 / 107</div>
             <button class="coverflow-btn" type="button" onclick="nextGallery()" aria-label="Foto berikutnya">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
@@ -774,7 +757,7 @@
         <div class="footer-brand">
           <div class="footer-logo">RPL B <span>STEMPERT</span></div>
           <p class="footer-text">
-            SMKN 2 Subang — Rekayasa Perangkat Lunak B<br />
+            SMKN 2 Subang — Software Engineering B<br />
             Satu kelas, satu keluarga, satu cerita.
           </p>
         </div>
