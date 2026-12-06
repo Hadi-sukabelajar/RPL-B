@@ -527,9 +527,9 @@ const secretPhotos = [
   ["Gangster 2.jpg", "Gangster"],
   ["dava.jpeg", "Dava"],
   ["radit.jpeg", "Radit"],
-  ["aib-17-oliv.jpg", "dehan"],
-  ["aib-18-oliv.jpg", "eva"],
-  ["aib-19-oliv.jpg", "fili"],
+  ["aib-17-dehan.jpeg", "dehan"],
+  ["aib-18-eva.jpeg", "eva"],
+  ["aib-19-fili.jpeg", "fili"],
 ].map((item) => ({ img: `${ASSET_PATHS.images}${item[0]}`, title: item[1] }));
 
 const activities = [
