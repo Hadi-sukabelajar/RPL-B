@@ -300,7 +300,18 @@ const storage = {
   },
 };
 
-const ASSET_PATHS = { images: "assets/images/", audio: "assets/audio/" };
+const ASSET_PATHS = {
+  images: "assets/images/",
+  images640: "assets/images/opt/640/",
+  images1280: "assets/images/opt/1280/",
+  audio: "assets/audio/",
+};
+
+const webpPath = (file, size) => {
+  if (!file) return "";
+  const base = file.replace(/\.[^.]+$/, "");
+  return `${size === 1280 ? ASSET_PATHS.images1280 : ASSET_PATHS.images640}${base}.webp`;
+};
 
 /* ------------------------------------------------------------
    PROTEKSI FOTO
@@ -332,7 +343,7 @@ const memberPhotos = [
   "eva.jpeg", "farhan.jpg", "entod.jpeg", "Jaspy.jpeg", "karina.jpg", "lala.jpeg",
   "dapa.jpg", "nadya.jpeg", "nopal.jpeg", "nazwa oktara.jpg", "nazwa olivia.jpeg",
   "nesya.jpeg", "", "pili.jpeg", "Radit.jpg", "abah.jpeg", "rahma.jpeg",
-  "rega.jpeg", "sela.jpeg", "sesilia.jpg", "tio.jpg", "", "wili.jpeg",
+  "rega.jpeg", "sela.jpeg", "sesilia.jpg", "tio.jpg", "", "",
   "windi.jpeg", "", "zaskia.jpeg",
 ];
 
@@ -394,69 +405,69 @@ const members = [
   words: item[4],
   color: item[5],
   initial: item[6],
-  photo: memberPhotos[index] ? `${ASSET_PATHS.images}${memberPhotos[index]}` : "",
+  photo: memberPhotos[index] ? webpPath(memberPhotos[index], 640) : "",
 }));
 
 const galleryItems = [
   ["Gerbang.jpg", "Gerbang Sekolah"],
-  ["KELAS.jpg", "MPLS DAY 1"],
-  ["mpls-1.jpeg", "Poto MPLS"],
-  ["mpls-2.jpeg","poto MPLS"],
-  ["mpls-3.jpeg","poto MPLS"],
-  ["mpls-8.jpeg","poto MPLS"],
-  ["mpls-4.jpeg","poto MPLS"],
-  ["mpls-5.jpeg","poto MPLS"],
-  ["mpls-6.jpeg","poto MPLS"],
-  ["mpls-7.jpeg","poto MPLS"],
-  ["latdastar-1.jpeg", "Poto LATDASTAR"],
-  ["latdastar-2.jpg", "Poto LATDASTAR"],
-  ["latdastar-3.jpg", "Poto LATDASTAR"],
-  ["latdastar-4.jpg", "Poto LATDASTAR"],
-  ["latdastar-28.jpeg", "Pemberian penghargaan Pin"],
-  ["latdastar-5.jpg", "Poto LATDASTAR"],
-  ["latdastar-6.jpg", "Poto LATDASTAR"],
-  ["latdastar-7.jpg", "Poto KKRI"],
+  ["KELAS.jpg", "MPLS Day 1"],
+  ["mpls-1.jpeg", "Foto MPLS"],
+  ["mpls-2.jpeg","Foto MPLS"],
+  ["mpls-3.jpeg","Foto MPLS"],
+  ["mpls-8.jpeg","Foto MPLS"],
+  ["mpls-4.jpeg","Foto MPLS"],
+  ["mpls-5.jpeg","Foto MPLS"],
+  ["mpls-6.jpeg","Foto MPLS"],
+  ["mpls-7.jpeg","Foto MPLS"],
+  ["latdastar-1.jpeg", "Foto LATDASTAR"],
+  ["latdastar-2.jpg", "Foto LATDASTAR"],
+  ["latdastar-3.jpg", "Foto LATDASTAR"],
+  ["latdastar-4.jpg", "Foto LATDASTAR"],
+  ["latdastar-28.jpeg", "Pemberian penghargaan pin"],
+  ["latdastar-5.jpg", "Foto LATDASTAR"],
+  ["latdastar-6.jpg", "Foto LATDASTAR"],
+  ["latdastar-7.jpg", "Foto KKRI"],
   ["latdastar-25.jpg", "KKRI"],
   ["latdastar-26.jpg", "KKRI"],
   ["latdastar-27.jpeg","KKRI"],
-  ["latdastar-29.jpeg", "poto pas pembuatan tugu kkri"],
-  ["latdastar-30.jpeg","poto paspembuatan tugu kkri"],
-  ["latdastar-8.jpg", "Poto LATDASTAR"],
-  ["latdastar-9.jpg", "Poto LATDASTAR"],
-  ["latdastar-10.jpg", "Poto LATDASTAR"],
-  ["latdastar-11.jpg", "Poto KKRI DI JAKARTA"],
-  ["latdastar-12.jpeg", "Poto LATDASTAR"],
-  ["latdastar-13.jpg", "Poto LATDASTAR"],
-  ["latdastar-31.jpeg", "poto LATDASTAR"],
-  ["latdastar-14.jpeg", "Poto LATDASTAR"],
-  ["latdastar-15.jpg", "Poto LATDASTAR"],
-  ["latdastar-16.jpg", "Poto LATDASTAR"],
-  ["latdastar-18.jpg", "Poto LATDASTAR"],
-  ["latdastar-19.jpg", "Poto LATDASTAR"],
-  ["latdastar-20.jpg", "Poto LATDASTAR"],
-  ["latdastar-21.jpg", "Poto LATDASTAR"],
-  ["latdastar-22.jpg", "Poto LATDASTAR"],
-  ["latdastar-23.jpg", "Poto LATDASTAR"],
-  ["latdastar-24.jpg", "Poto LATDASTAR"],
-  ["latdastar-32.jpeg", "Poto LATDASTAR"],
-  ["latdastar-34.jpeg", "Poto LATDASTAR"],
-  ["latdastar-33.jpeg", "Poto LATDASTAR"],
-  ["latdastar-35.jpeg", "Poto LATDASTAR"],
+  ["latdastar-29.jpeg", "Foto saat pembuatan tugu KKRI"],
+  ["latdastar-30.jpeg","Foto saat pembuatan tugu KKRI"],
+  ["latdastar-8.jpg", "Foto LATDASTAR"],
+  ["latdastar-9.jpg", "Foto LATDASTAR"],
+  ["latdastar-10.jpg", "Foto LATDASTAR"],
+  ["latdastar-11.jpg", "Foto KKRI di Jakarta"],
+  ["latdastar-12.jpeg", "Foto LATDASTAR"],
+  ["latdastar-13.jpg", "Foto LATDASTAR"],
+  ["latdastar-31.jpeg", "Foto LATDASTAR"],
+  ["latdastar-14.jpeg", "Foto LATDASTAR"],
+  ["latdastar-15.jpg", "Foto LATDASTAR"],
+  ["latdastar-16.jpg", "Foto LATDASTAR"],
+  ["latdastar-18.jpg", "Foto LATDASTAR"],
+  ["latdastar-19.jpg", "Foto LATDASTAR"],
+  ["latdastar-20.jpg", "Foto LATDASTAR"],
+  ["latdastar-21.jpg", "Foto LATDASTAR"],
+  ["latdastar-22.jpg", "Foto LATDASTAR"],
+  ["latdastar-23.jpg", "Foto LATDASTAR"],
+  ["latdastar-24.jpg", "Foto LATDASTAR"],
+  ["latdastar-32.jpeg", "Foto LATDASTAR"],
+  ["latdastar-34.jpeg", "Foto LATDASTAR"],
+  ["latdastar-33.jpeg", "Foto LATDASTAR"],
+  ["latdastar-35.jpeg", "Foto LATDASTAR"],
   ["pelantikan.jpeg", "Pelantikan"],
-  ["taruna-1.jpeg", "Poto Taruna"],
-  ["taruna-2.jpeg", "TARUNA"],
-  ["taruna-3.jpeg", "TARUNA"],
+  ["taruna-1.jpeg", "Foto Taruna"],
+  ["taruna-2.jpeg", "Taruna"],
+  ["taruna-3.jpeg", "Taruna"],
   ["Gedung RPL.jpeg", "Gedung RPL"],
-  ["p.jpeg", "Poto bersama Keluarga RPL Tahun 2026"],
-  ["hari-guru-1.jpeg", "Poto Hari guru"],
-  ["hari-guru-11.jpeg", "Poto Hari guru"],
-  ["pembagian-rapot-1.jpeg", "Pembagian Raport S1"],
-  ["RPLBOYS.jpg", "RPL BOYS"],
+  ["p.jpeg", "Foto bersama keluarga RPL tahun 2026"],
+  ["hari-guru-1.jpeg", "Foto Hari Guru"],
+  ["hari-guru-11.jpeg", "Foto Hari Guru"],
+  ["pembagian-rapot-1.jpeg", "Pembagian Rapor S1"],
+  ["RPLBOYS.jpg", "RPL Boys"],
   ["r.jpeg", "Futsal di Carera"],
-  ["futsal jeng t1.jpeg", "futsal sama t1"],
-  ["futsal carera rpl 1.jpeg", "futsal RPL"],
-  ["futsal carera rpl 2.jpeg", "futsal RPL"],
-  ["futsal carera rpl 3.jpeg", "futsal RPL"],
+  ["futsal jeng t1.jpeg", "Futsal sama T1"],
+  ["futsal carera rpl 1.jpeg", "Futsal RPL"],
+  ["futsal carera rpl 2.jpeg", "Futsal RPL"],
+  ["futsal carera rpl 3.jpeg", "Futsal RPL"],
   ["17AN.jpg", "17 Agustus 2026"],
   ["17AUGUST.jpg", "17 Agustus 2026"],
   ["BATIKDAY1.jpg", "Batik Day"],
@@ -467,45 +478,60 @@ const galleryItems = [
   ["BATIKDAY6.jpg", "Batik Day"],
   ["BATIKDAY7.jpg", "Batik Day"],
   ["BBOYS.jpg", "Boys Day"],
-  ["menang lomba.jpeg","memenangkan lomba pancak silat"],
-  ["CIHEULEUT1.jpg", "Poto di Ciheuleut"],
-  ["CIHEULEUT2.jpg", "Poto di Ciheuleut"],
-  ["CIHEULEUT3.jpeg", "Poto di Ciheuleut"],
-  ["CIHEULEUT4.jpeg", "Poto di Ciheuleut"],
-  ["CIHEULEUT5.jpeg", "Poto di Ciheuleut"],
-  ["JAKI1.jpg", "Poto di Jaki"],
-  ["JAKI2.jpg", "Poto di Jaki"],
+  ["menang lomba.jpeg","Memenangkan lomba pencak silat"],
+  ["CIHEULEUT1.jpg", "Foto di Ciheuleut"],
+  ["CIHEULEUT2.jpg", "Foto di Ciheuleut"],
+  ["CIHEULEUT3.jpeg", "Foto di Ciheuleut"],
+  ["CIHEULEUT4.jpeg", "Foto di Ciheuleut"],
+  ["CIHEULEUT5.jpeg", "Foto di Ciheuleut"],
+  ["JAKI1.jpg", "Foto di Jaki"],
+  ["JAKI2.jpg", "Foto di Jaki"],
   ["JENGUKAHMAD.jpg", "Jenguk Ahmad"],
-  ["kunjungan puskesmas 1.jpeg","kunjungna dari puskesmas"],
-  ["kunjungan puskesmas 2.jpeg","kunjungan dari puskesmas"],
-  ["MAKBER.jpg", "MAKAN BERSAMA"],
-  ["MBG.jpg", "MBG TIME"],
-  ["NESAS1.jpg", "Poto di Nesas"],
-  ["NESAS2.jpg", "Poto di Nesas"],
-  ["NESAS3.jpg", "Poto di Nesas"],
-  ["NESAS4.jpg", "Poto di Nesas"],
-  ["NESAS5.jpg", "Poto di Nesas"],
-  ["NESAS6.jpg", "Poto di Nesas"],
-  ["SLEEP1.jpg", "SLEEPING TIME"],
-  ["TANGGA1.jpg", "Poto di Tangga"],
-  ["TANGGA2.jpg", "Poto di Tangga"],
-  ["poto pas studio rpl 1.jpeg", "Poto pas pelantikan di studio rpl"],
-  ["poto pas studio rpl 2.jpeg", "Poto pas pelantikan di studio rpl"],
-  ["poto studio rpl 3.jpeg", "Poto pas pelantikan di studio rpl"],
-  ["poto pas studio rpl 4.jpeg", "Poto pas pelantikan di studio rpl"],
-  ["pelajaran-jepang1.jpeg", "Poto pelajaran bahasa jepang"],
-  ["pelajaran-jepang2.jpeg", "Poto pelajaran bahasa jepang"],
-  ["pelajaran-jepang3.jpeg", "Poto pelajaran bahasa jepang"],
-  ["hari-guru-2.jpeg", "Poto Hari guru tahun 2026"],
-  ["hari-guru-3.jpeg", "Poto Hari guru tahun 2026"],
-  ["hari-guru-4.jpeg", "Poto Hari guru tahun 2026"],
-  ["hari-guru-5.jpeg", "Poto Hari guru tahun 2026"],
-  ["hari-guru-6.jpeg", "Poto Hari guru tahun 2026"],
-  ["hari-guru-7.jpeg", "Poto Hari guru tahun 2026"],
-  ["hari-guru-8.jpeg", "Poto Hari guru tahun 2026"],
-  ["hari-guru-9.jpeg", "Poto Hari guru tahun 2026"],
-  ["hari-guru-10.jpeg", "Poto Hari guru tahun 2026"],
-].map((item) => ({ img: `${ASSET_PATHS.images}${item[0]}`, title: item[1] }));
+  ["kunjungan puskesmas 1.jpeg","Kunjungan dari puskesmas"],
+  ["kunjungan puskesmas 2.jpeg","Kunjungan dari puskesmas"],
+  ["MAKBER.jpg", "Makan Bersama"],
+  ["MBG.jpg", "MBG Time"],
+  ["NESAS1.jpg", "Foto di Nesas"],
+  ["NESAS2.jpg", "Foto di Nesas"],
+  ["NESAS3.jpg", "Foto di Nesas"],
+  ["NESAS4.jpg", "Foto di Nesas"],
+  ["NESAS5.jpg", "Foto di Nesas"],
+  ["NESAS6.jpg", "Foto di Nesas"],
+  ["SLEEP1.jpg", "Sleeping Time"],
+  ["TANGGA1.jpg", "Foto di Tangga"],
+  ["TANGGA2.jpg", "Foto di Tangga"],
+  ["poto pas studio rpl 1.jpeg", "Foto saat pelantikan di Studio RPL"],
+  ["poto pas studio rpl 2.jpeg", "Foto saat pelantikan di Studio RPL"],
+  ["poto studio rpl 3.jpeg", "Foto saat pelantikan di Studio RPL"],
+  ["poto pas studio rpl 4.jpeg", "Foto saat pelantikan di Studio RPL"],
+  ["pelajaran-jepang1.jpeg", "Foto pelajaran Bahasa Jepang"],
+  ["pelajaran-jepang2.jpeg", "Foto pelajaran Bahasa Jepang"],
+  ["pelajaran-jepang3.jpeg", "Foto pelajaran Bahasa Jepang"],
+  ["hari-guru-2.jpeg", "Foto Hari Guru tahun 2026"],
+  ["hari-guru-3.jpeg", "Foto Hari Guru tahun 2026"],
+  ["hari-guru-4.jpeg", "Foto Hari Guru tahun 2026"],
+  ["hari-guru-5.jpeg", "Foto Hari Guru tahun 2026"],
+  ["hari-guru-6.jpeg", "Foto Hari Guru tahun 2026"],
+  ["hari-guru-7.jpeg", "Foto Hari Guru tahun 2026"],
+  ["hari-guru-8.jpeg", "Foto Hari Guru tahun 2026"],
+  ["hari-guru-9.jpeg", "Foto Hari Guru tahun 2026"],
+  ["hari-guru-10.jpeg", "Foto Hari Guru tahun 2026"],
+  ["Karnaval6.55.jpeg", "Foto Karnaval"],
+  ["Karnaval6.59.jpeg", "Foto Karnaval"],
+  ["Karnaval7.00.jpeg", "Foto Karnaval"],
+  ["Karnaval7.00 (1).jpeg", "Foto Karnaval"],
+  ["Karnaval7.00 (2).jpeg", "Foto Karnaval"],
+  ["Karnaval7.01.jpeg", "Foto Karnaval"],
+  ["Karnaval7.01 (1).jpeg", "Foto Karnaval"],
+  ["Karnaval7.02.jpeg", "Foto Karnaval"],
+  ["Karnaval7.02 (1).jpeg", "Foto Karnaval"],
+  ["Karnaval7.02 (2).jpeg", "Foto Karnaval"],
+  ["Karnaval7.03.jpeg", "Foto Karnaval"],
+].map((item) => ({
+  img: webpPath(item[0], 640),
+  full: webpPath(item[0], 1280),
+  title: item[1],
+}));
 
 const secretPhotos = [
   ["aib-1-wili.jpg", "Wili"],
@@ -527,17 +553,21 @@ const secretPhotos = [
   ["Gangster 2.jpg", "Gangster"],
   ["dava.jpeg", "Dava"],
   ["radit.jpeg", "Radit"],
-  ["aib-17-dehan.jpeg", "dehan"],
-  ["aib-18-eva.jpeg", "eva"],
-  ["aib-19-fili.jpeg", "fili"],
-].map((item) => ({ img: `${ASSET_PATHS.images}${item[0]}`, title: item[1] }));
+  ["aib-17-dehan.jpeg", "Dehan"],
+  ["aib-18-eva.jpeg", "Eva"],
+  ["aib-19-fili.jpeg", "Fili"],
+].map((item) => ({
+  img: webpPath(item[0], 640),
+  full: webpPath(item[0], 1280),
+  title: item[1],
+}));
 
 const activities = [
   ["15 Juli 2025", "MPLS Masa Pengenalan Lingkungan Sekolah", "Hari pertama penuh semangat untuk mengenal lingkungan sekolah, guru, dan teman baru.", "01", "#65d7c8"],
   ["21 Juli 2025", "Latihan Dasar Ketarunaan (Latdastar)", "Kegiatan pembentukan karakter, mental, dan jiwa kepemimpinan seluruh anggota kelas.", "02", "#ffc56f"],
   ["20 September 2025", "KKRI/Alih Golongan", "Kegiatan yang mengajarkan kesetiaan, solidaritas, dan bakti kepada bangsa dan negara.", "03", "#8ea7ff"],
   ["16 Oktober 2025", "Pelantikan Latihan Dasar Ketarunaan", "Hari usainya latihan dasar ketarunaan sekaligus peresmian menjadi taruna di SMKN 2 Subang.", "04", "#65d7c8"],
-  ["23 Desember 2025", "Pembagian Raport Semester Ganjil", "Momen evaluasi awal perjalanan belajar yang luar biasa.", "05", "#ff7f73"],
+  ["23 Desember 2025", "Pembagian Rapor Semester Ganjil", "Momen evaluasi awal perjalanan belajar yang luar biasa.", "05", "#ff7f73"],
   ["16 Juli 2026", "Naik ke Tingkat 2", "Momen yang menandai perjalanan baru di tingkat 2 dengan tantangan dan pengalaman baru.", "06", "#ffc56f"],
 ].map((item) => ({ date: item[0], title: item[1], desc: item[2], icon: item[3], color: item[4] }));
 
@@ -551,7 +581,7 @@ const playlist = [
   { file: "hari-bersamanya.mp3", title: "Hari Bersamanya", artist: "Sheila On 7" },
   { file: "count-on-me.mp3", title: "Count on Me", artist: "Bruno Mars" },
   { file: "sahabat-sejati.mp3", title: "Sahabat Sejati", artist: "Sheila On 7" },
-  { file: "sekian-terima-kasih.mp3", title: "Sekian, Terima Kasih", artist: "The Jeblogs & Lealona" },
+  { file: "opt/sekian-terima-kasih.mp3", title: "Sekian, Terima Kasih", artist: "The Jeblogs & Lealona" },
 ].map((track) => ({ ...track, file: `${ASSET_PATHS.audio}${track.file}` }));
 
 /* ------------------------------------------------------------
@@ -1007,7 +1037,7 @@ function updateLightbox() {
     image.hidden = true;
     if (fallback) fallback.hidden = false;
   };
-  image.src = item.img;
+  image.src = item.full || item.img;
   image.alt = item.title;
 
   const single = items.length < 2;
@@ -1127,7 +1157,7 @@ function renderWaliKelas() {
   const teacher = waliKelas;
   const fallback = `<span class="avatar-fallback" aria-hidden="true">${esc(teacher.initial)}</span>`;
   const avatar = teacher.photo
-    ? `<div class="wk-avatar has-photo">${fallback}<img src="${esc(ASSET_PATHS.images + teacher.photo)}" alt="${esc(teacher.name)}" draggable="false" loading="lazy" decoding="async"></div>`
+    ? `<div class="wk-avatar has-photo">${fallback}<img src="${esc(webpPath(teacher.photo, 640))}" alt="${esc(teacher.name)}" draggable="false" loading="lazy" decoding="async"></div>`
     : `<div class="wk-avatar" style="background:${teacher.color}1f;color:${teacher.color}">${fallback}</div>`;
 
   target.innerHTML = `<div class="wk-card">
@@ -1234,7 +1264,7 @@ function syncDataCounts() {
 const storedVolume = parseFloat(storage.get("rplb-volume", "0.7"));
 const initialVolume = Number.isFinite(storedVolume) ? Math.min(1, Math.max(0, storedVolume)) : 0.7;
 const mpAudio = new Audio();
-mpAudio.preload = "auto";
+mpAudio.preload = "metadata";
 mpAudio.volume = initialVolume;
 let mpPrevVolume = initialVolume > 0 ? initialVolume : 0.7;
 let mpCurrentTrack = 0;

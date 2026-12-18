@@ -1,0 +1,7 @@
+# Referensi desain lokal — simpan di disk, jangan ikut repo
+refrensi/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
