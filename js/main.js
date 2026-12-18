@@ -341,7 +341,7 @@ const memberPhotos = [
   "adi.jpeg", "ahmad.jpeg", "arum.jpeg", "amanda.jpeg", "aris.jpeg", "azzkia.jpeg",
   "bilqis.jpeg", "cerdas.jpg", "Holik.jpg", "dehan.jpeg", "desta.jpeg", "dila.jpeg",
   "eva.jpeg", "farhan.jpg", "entod.jpeg", "Jaspy.jpeg", "karina.jpg", "lala.jpeg",
-  "dapa.jpg", "nadya.jpeg", "nopal.jpeg", "nazwa oktara.jpg", "nazwa olivia.jpeg",
+  "dava-1.jpeg", "nadya.jpeg", "nopal.jpeg", "nazwa oktara.jpg", "nazwa olivia.jpeg",
   "nesya.jpeg", "", "pili.jpeg", "Radit.jpg", "abah.jpeg", "rahma.jpeg",
   "rega.jpeg", "sela.jpeg", "sesilia.jpg", "tio.jpg", "", "",
   "windi.jpeg", "", "zaskia.jpeg",
