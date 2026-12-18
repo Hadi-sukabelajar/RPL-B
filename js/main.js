@@ -556,6 +556,8 @@ const secretPhotos = [
   ["aib-17-dehan.jpeg", "Dehan"],
   ["aib-18-eva.jpeg", "Eva"],
   ["aib-19-fili.jpeg", "Fili"],
+  ["dapa.jpg", "Dafa"],
+  ["reyga.jpeg", "Reyga"],
 ].map((item) => ({
   img: webpPath(item[0], 640),
   full: webpPath(item[0], 1280),
