@@ -527,6 +527,8 @@ const galleryItems = [
   ["Karnaval7.02 (1).jpeg", "Foto Karnaval"],
   ["Karnaval7.02 (2).jpeg", "Foto Karnaval"],
   ["Karnaval7.03.jpeg", "Foto Karnaval"],
+  ["classmeet-1.jpeg", "Class Meet"],
+  ["classmeet-2.jpeg", "Class Meet"],
 ].map((item) => ({
   img: webpPath(item[0], 640),
   full: webpPath(item[0], 1280),
