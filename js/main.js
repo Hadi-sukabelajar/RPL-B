@@ -30,7 +30,7 @@
     "@media (max-width: 768px)", "def train_model(data):", 'print("Hello, World!")',
     "for x in range(38):", "#include <iostream>", "create database RPLB", "int main() { return 0; }",
     "git init", 'cout << "RPL B" << endl;', "res.status(200).json(data)", 'fetch("/api/taruna")',
-    ".then(res => res.json())","I love Aris","Taruna angkatan 24", 'localStorage.setItem("kelas")', "position: absolute; z-index:",
+    ".then(res => res.json())","Aris","Taruna angkatan 24", 'localStorage.setItem("kelas")', "position: absolute; z-index:",
     "transform: translateY(-3px)", "const router = express.Router()", "app.listen(3000, () => {",
     "schema.validate(formData)", "try { await connectDB() }", "catch (err) { console.error }",
     "const [count, setCount] = useState(0)", "return <div>{count}</div>",
@@ -525,10 +525,12 @@ const galleryItems = [
   ["Karnaval7.01 (1).jpeg", "Foto Karnaval"],
   ["Karnaval7.02.jpeg", "Foto Karnaval"],
   ["Karnaval7.02 (1).jpeg", "Foto Karnaval"],
-  ["Karnaval7.02 (2).jpeg", "Foto Karnaval"],
   ["Karnaval7.03.jpeg", "Foto Karnaval"],
-  ["classmeet-1.jpeg", "Class Meet"],
-  ["classmeet-2.jpeg", "Class Meet"],
+  ["suporter1.webp","CLASMET"],
+  ["suporter2.jpeg","CLASMET"],
+  ["pembagian rapot1.jpeg","pembagian rapot semester 3"],
+  ["pembagian rapot2.jpeg","pembagian rapot semester 3"],
+  ["pembagian rapot3.jpeg","pembagian rapot semester 3"],
 ].map((item) => ({
   img: webpPath(item[0], 640),
   full: webpPath(item[0], 1280),
@@ -573,6 +575,7 @@ const activities = [
   ["16 Oktober 2025", "Pelantikan Latihan Dasar Ketarunaan", "Hari usainya latihan dasar ketarunaan sekaligus peresmian menjadi taruna di SMKN 2 Subang.", "04", "#65d7c8"],
   ["23 Desember 2025", "Pembagian Rapor Semester Ganjil", "Momen evaluasi awal perjalanan belajar yang luar biasa.", "05", "#ff7f73"],
   ["16 Juli 2026", "Naik ke Tingkat 2", "Momen yang menandai perjalanan baru di tingkat 2 dengan tantangan dan pengalaman baru.", "06", "#ffc56f"],
+  ["22 Desember 2026", "Pembagian Rapot semester 3", "Momen evaluasi di perjalanan tingkat 2 yang luar biasa", "07", "#8ea7"],
 ].map((item) => ({ date: item[0], title: item[1], desc: item[2], icon: item[3], color: item[4] }));
 
 const playlist = [
